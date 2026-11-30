@@ -15,10 +15,10 @@ if (isAppStoreUrlPlaceholder && import.meta.env.PROD) {
 export const getAppStoreUrl = (lang: Lang) =>
   lang === 'fr' ? APP_STORE_URL : APP_STORE_URL.replace('/fr/app/', '/app/');
 
-/** Badge Apple de chaque langue, dans public/, et sa largeur pour 40 de haut (viewBox du SVG). */
+/** Badge officiel Apple de chaque langue (Apple Marketing Tools), dans public/, et sa largeur pour 40 de haut. */
 export const appStoreBadge: Record<Lang, { src: string; width: number }> = {
-  fr: { src: '/app-store-badge-fr.svg', width: 127 }, // officiel Apple
-  en: { src: '/app-store-badge-en.svg', width: 120 }, // reconstruit depuis le badge FR, en attendant l'officiel
+  fr: { src: '/app-store-badge-fr.svg', width: 127 }, // Apple, FR, noir (100517)
+  en: { src: '/app-store-badge-en.svg', width: 120 }, // Apple, US-UK, noir (092917)
 };
 
 type FaqItem = { q: string; a: string };

@@ -53,7 +53,7 @@ Un carnet personnel, pas une app de réservation : on ajoute ses séjours soi-m�
 
 - Captures V2 de la version 1.0 (36), sans logo de groupe, en français et en anglais, en clair et en sombre (données d'exemple) : `src/assets/images/app/fr/` et `src/assets/images/app/en/` (Séjours, fiche séjour, Stats, Passeport, Amis), en mockups d'iPhone (cadre et ombre compris) dans les deux modes.
 - Icône : celle de la build 36 (pile de cartes, `STAYA/AppIcon.icon`), rendue en 1024 px par `ictool`. Carré plein dans `src/assets/images/stays-icon.png` (logo et fin d'accueil, coins iOS en CSS), `public/stays-logo.png` (données structurées) et `src/assets/favicons/apple-touch-icon.png` ; favicons aux coins iOS dans `src/assets/favicons/`.
-- Badges App Store : `public/app-store-badge-fr.svg` (officiel Apple) et `public/app-store-badge-en.svg` (reconstruit depuis le badge français, à remplacer par l'officiel d'Apple Marketing Tools, en-us, noir).
+- Badges App Store : `public/app-store-badge-fr.svg` (officiel Apple) et `public/app-store-badge-en.svg` (officiel Apple, US-UK), badges noirs fournis par Apple.
 - Aucun avis, aucune note, aucun chiffre d'utilisateurs, aucune presse : n'en inventer aucun.
 
 ## Product Principles
