@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro';
 import Layout from '~/layouts/PageLayout.astro';
 import type { MetaData } from '~/types';
+import { getLang, ui } from '~/i18n';
 
 export interface Props {
   frontmatter: {
@@ -13,16 +14,18 @@ export interface Props {
 }
 
 const { frontmatter, headings = [] } = Astro.props;
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const t = ui[lang];
 
 const metadata: MetaData = {
   title: frontmatter?.title,
   description: frontmatter?.description,
 };
 
-// Date affichée sous le titre, au format français (« 26 novembre 2026 »).
+// Date affichée sous le titre, au format de la langue (« 30 novembre 2026 », « November 30, 2026 »).
 const lastUpdated = frontmatter?.lastUpdated ? new Date(`${frontmatter.lastUpdated}T12:00:00Z`) : undefined;
 const lastUpdatedLabel = lastUpdated
-  ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+  ? new Intl.DateTimeFormat(t.dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
       lastUpdated
     )
   : undefined;
@@ -39,7 +42,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
         {
           lastUpdated && lastUpdatedLabel && (
             <p class="mt-4 text-small text-ink-soft">
-              Dernière mise à jour : <time datetime={frontmatter.lastUpdated}>{lastUpdatedLabel}</time>
+              {t.lastUpdated} <time datetime={frontmatter.lastUpdated}>{lastUpdatedLabel}</time>
             </p>
           )
         }
@@ -49,7 +52,7 @@ const sections = headings.filter((heading) => heading.depth === 2);
         sections.length > 2 && (
           <nav aria-labelledby="sommaire" class="mb-14 rounded-2xl bg-canvas-alt p-5 sm:p-6">
             <h2 id="sommaire" class="text-small font-semibold text-ink-soft">
-              Sommaire
+              {t.toc}
             </h2>
             <ol class="mt-2">
               {sections.map((section) => (

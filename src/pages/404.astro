@@ -1,7 +1,9 @@
 ---
+// Page d'erreur unique de GitHub Pages, servie pour toute adresse inconnue, en français comme sous /en/ :
+// message en français, puis en anglais.
 import Layout from '~/layouts/PageLayout.astro';
 import Button from '~/components/stays/Button.astro';
-import { getHomePermalink } from '~/utils/permalinks';
+import { localizePath } from '~/i18n';
 
 const metadata = {
   title: 'Page non trouvée — Stays',
@@ -19,9 +21,12 @@ const metadata = {
     <p class="mt-5 max-w-[32rem] text-lead text-ink-soft text-pretty">
       L’adresse demandée n’existe pas ou a été déplacée.
     </p>
+    <p lang="en" class="mt-2 max-w-[32rem] text-ink-soft text-pretty">
+      Page not found: this address doesn’t exist or has moved.
+    </p>
     <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-      <Button variant="primary" href={getHomePermalink()}>Retour à l’accueil</Button>
-      <Button variant="secondary" href="/support/">Assistance</Button>
+      <Button variant="primary" href={localizePath('/', 'fr')}>Retour à l’accueil</Button>
+      <Button variant="secondary" href={localizePath('/', 'en')} lang="en" hreflang="en">English home</Button>
     </div>
   </section>
 </Layout>

@@ -1,10 +1,13 @@
 ---
+import { getLang, ui } from '~/i18n';
+
 export interface Props {
   links: Array<{ text: string; href: string }>;
   footNote: string;
 }
 
 const { links = [], footNote } = Astro.props;
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
 ---
 
 <footer class="border-t border-rule">
@@ -12,7 +15,7 @@ const { links = [], footNote } = Astro.props;
     class="page-shell flex flex-col gap-2 pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] text-small text-ink-soft sm:flex-row sm:items-center sm:justify-between"
   >
     <p>{footNote}</p>
-    <nav aria-label="Pied de page">
+    <nav aria-label={ui[lang].footerNav}>
       <ul class="-mx-2 flex flex-wrap">
         {
           links.map(({ text, href }) => (

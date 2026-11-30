@@ -53,7 +53,7 @@
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
-  /* Ombre des captures : un filet et une ombre portée très légère. */
+  /* Ombre de l'icône de l'app et du lien d'évitement : un filet et une ombre portée très légère. */
   --shadow-shot: 0 0 0 1px rgb(24 24 32 / 0.07), 0 2px 4px rgb(24 24 32 / 0.04), 0 28px 56px -32px rgb(24 24 32 / 0.24);
 }
 
@@ -165,11 +165,9 @@
   --tw-prose-td-borders: var(--color-rule);
 }
 
-/* Capture d'écran de l'app : coins d'un écran d'iPhone, quelle que soit la taille. */
-@utility app-shot {
-  border-radius: 12.5% / 5.75%;
-  box-shadow: var(--shadow-shot);
-  background-color: var(--color-canvas);
+/* Icône de l'app dans la page : coins d'une icône iOS (22,37 % du côté), quelle que soit la taille. */
+@utility app-icon {
+  border-radius: 22.37%;
 }
 
 :root {

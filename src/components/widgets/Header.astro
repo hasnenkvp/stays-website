@@ -1,17 +1,20 @@
 ---
 import Logo from '~/components/Logo.astro';
-import { getHomePermalink } from '~/utils/permalinks';
-import { stays } from '~/config/stays';
+import LanguageSwitcher from '~/components/widgets/LanguageSwitcher.astro';
+import { getAppStoreUrl } from '~/config/stays';
+import { getLang, localizePath, ui } from '~/i18n';
 
 export interface Props {
   links?: Array<{ text: string; href: string }>;
 }
 
 const { links = [] } = Astro.props;
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const t = ui[lang];
 
 // Page courante, pour aria-current.
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
-const isCurrent = (href: string) => href !== '/' && currentPath === href.replace(/\/?$/, '/');
+const isCurrent = (href: string) => currentPath === href.replace(/\/?$/, '/');
 ---
 
 <!-- En-tête collant, effet verre (fond plein si « Réduire la transparence » est activé). -->
@@ -19,40 +22,41 @@ const isCurrent = (href: string) => href !== '/' && currentPath === href.replace
   <div class="page-shell flex min-h-14 items-center justify-between gap-3">
     <a
       class="-ml-1 flex min-h-11 items-center rounded-lg px-1 transition-opacity duration-150 hover:opacity-80"
-      href={getHomePermalink()}
-      aria-label="Stays, accueil"
+      href={localizePath('/', lang)}
+      aria-label={t.homeLabel}
     >
       <Logo />
     </a>
 
-    <nav aria-label="Navigation principale">
-      <ul class="-mr-1 flex items-center gap-1 sm:gap-3">
-        {
-          links.map(({ text, href }) => (
-            <li class="hidden sm:block">
-              <a
-                href={href}
-                aria-current={isCurrent(href) ? 'page' : undefined}
-                class:list={[
-                  'inline-flex min-h-11 items-center rounded-md px-2 text-small font-medium transition-colors duration-150',
-                  isCurrent(href) ? 'text-ink' : 'text-ink-soft hover:text-ink',
-                ]}
-              >
-                {text}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a href={stays.appStoreUrl} class="group inline-flex min-h-11 items-center rounded-full px-1">
-            <span
-              class="inline-flex h-8 items-center rounded-full bg-accent px-3.5 text-small font-medium text-on-accent transition-colors duration-150 group-hover:bg-accent-strong"
-            >
-              Télécharger
-            </span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <div class="-mr-1 flex items-center gap-1 sm:gap-3">
+      <nav aria-label={t.mainNav}>
+        <ul class="flex items-center gap-1 sm:gap-3">
+          {
+            links.map(({ text, href }) => (
+              <li class="hidden sm:block">
+                <a
+                  href={href}
+                  aria-current={isCurrent(href) ? 'page' : undefined}
+                  class:list={[
+                    'inline-flex min-h-11 items-center rounded-md px-2 text-small font-medium transition-colors duration-150',
+                    isCurrent(href) ? 'text-ink' : 'text-ink-soft hover:text-ink',
+                  ]}
+                >
+                  {text}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <LanguageSwitcher />
+      <a href={getAppStoreUrl(lang)} class="group inline-flex min-h-11 items-center rounded-full px-1">
+        <span
+          class="inline-flex h-8 items-center rounded-full bg-accent px-3.5 text-small font-medium text-on-accent transition-colors duration-150 group-hover:bg-accent-strong"
+        >
+          {t.download}
+        </span>
+      </a>
+    </div>
   </div>
 </header>

@@ -1,149 +1,116 @@
 ---
 title: 'Politique de confidentialité'
-description: "Politique de confidentialité de l'application iOS Stays et du site web staysapp.fr : données conservées sur l'iPhone, services Apple, fonction Amis, site web et droits RGPD."
-lastUpdated: '2026-11-26'
+description: "Politique de confidentialité de Stays, app iPhone, et du site staysapp.fr : données enregistrées sur l'iPhone, Apple Plans, fonction Amis, « Effacer toutes mes données » et droits RGPD."
+lastUpdated: '2026-11-30'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-La protection de vos données personnelles et le respect de votre vie privée sont au cœur de la conception de **Stays**. Cette politique de confidentialité détaille l'ensemble des flux de données, principes de sécurité et traitements appliqués dans l'application iOS Stays et sur le site officiel [staysapp.fr](https://staysapp.fr/).
+<!-- Sections 1 à 7 : texte de la politique intégrée à l'app, version 1.0 (36), mot pour mot
+     (STAYA/Features/Settings/PrivacyPolicyView.swift et PrivacyWording.swift, synchronisation inactive).
+     Toute modification se fait d'abord dans l'app, puis ici et dans src/pages/en/privacy.md. -->
 
-## 1. Éditeur et contact
+Cette politique s'applique à l'application iPhone Stays et au site staysapp.fr. Les sections 1 à 7 reprennent le texte affiché dans l'application ; les sections 8 et 9 concernent le site et vos recours.
 
-- **Éditeur de l'application :** Hasnen Nourah, personne physique domiciliée en France.
-- **Assistance générale et technique :** [support@staysapp.fr](mailto:support@staysapp.fr)
-- **Contact dédié aux données personnelles (DPO/Privacy) :** [privacy@staysapp.fr](mailto:privacy@staysapp.fr)
+## 1. Éditeur et principe de confidentialité
 
-Stays est une application de suivi et de cartographie de vos séjours personnels. Son utilisation ne nécessite **aucune création de compte utilisateur** auprès de l'éditeur. L'éditeur n'exploite aucun serveur applicatif propre destiné à collecter, héberger, analyser ou monétiser vos séjours.
+Stays est développé par Hasnen Nourah (personne physique domiciliée en France).
 
-## 2. Principes fondamentaux de Stays
+L'application est conçue selon le principe du strict respect de la vie privée (privacy-by-design) et d'un fonctionnement local prioritaire (local-first) :
 
-L'architecture technique de Stays repose sur quatre principes stricts :
+- Aucune création de compte auprès de l'éditeur n'est requise.
+- Aucun outil de pistage, de profilage publicitaire ou de mesure d'audience tiers n'est intégré.
+- L'éditeur n'exploite aucun serveur applicatif propre destiné à collecter, analyser ou monétiser vos séjours.
+- Aucun achat intégré ni abonnement : Stays ne traite aucune donnée de paiement.
 
-1. **Local-First (Priorité au stockage local) :** Vos données (séjours, notes, photos) sont créées et stockées directement sur votre appareil iOS via SwiftData. Elles suivent la sauvegarde de votre appareil si vous l'avez activée (voir 3.A). Elles ne sont pas synchronisées entre vos appareils.
-2. **Zéro serveur propriétaire :** Stays n'héberge aucune base de données sur ses propres serveurs. Seuls les services natifs d'Apple (iCloud / CloudKit et Apple Plans) sont sollicités lorsque des fonctionnalités connectées sont expressément requises.
-3. **Zéro pistage tiers :** Aucun outil de mesure d'audience (Google Analytics, Firebase Analytics, Meta SDK, etc.), aucun traceur publicitaire et aucun identifiant inter-applications (IDFA) ne sont intégrés dans l'application.
-4. **Aucun achat ni paiement :** l'application ne propose aucun achat intégré ni abonnement et ne traite aucune donnée de paiement.
+## 2. Données stockées sur votre appareil
 
-## 3. Traitements de données au sein de l'application iOS
+Vos données principales sont créées et enregistrées sur votre appareil, dans la base privée de Stays :
 
-### A. Stockage local des données de séjours
+- Séjours hôteliers, dates, villes, pays, types de chambre et devises.
+- Notes personnelles, mentions de souvenirs et photos personnelles.
 
-Les informations saisies dans Stays sont conservées localement dans la base de données privée de l'appareil :
+Sauvegarde de l'appareil : si vous avez activé la sauvegarde iCloud de votre appareil (ou une sauvegarde sur ordinateur), iOS inclut les données de Stays dans cette sauvegarde, gérée par Apple. Stays n'y a pas accès.
 
-- **Détails des séjours :** nom de l’hôtel, dates d’arrivée et de départ, horaires, référence de réservation, type et numéro de chambre, plateforme de réservation, montant et devise, date limite et conditions d'annulation, notes personnelles, avantages et mentions de souvenirs.
-- **Photos personnelles :** photos de séjours conservées localement dans le conteneur sécurisé de l'application.
-- **Préférences :** devise d’affichage, réglages d'interface et d'export.
+Elles ne sont pas synchronisées entre vos appareils.
 
-**Voyages et comptes de fidélité :** ces deux fonctions ont été retirées de l'application. Les voyages et comptes de fidélité que vous aviez saisis ont été supprimés de votre appareil lors de la mise à jour, et Stays n'en conserve plus aucun. La ligne « Programme » d'une fiche de séjour reste une simple indication reconnue à partir du nom de l'hôtel : ce n'est pas un compte de fidélité et rien n'est envoyé à un programme.
+Hors ces cas, ces données ne quittent pas votre appareil, sauf si vous exportez un fichier CSV ou si vous utilisez Amis : seuls les champs décrits en section 4 sont alors partagés.
 
-**Où vivent vos données :** sur votre appareil (base privée de Stays), puis, si vous l'avez activée, dans la sauvegarde de votre appareil. Stays ne synchronise pas aujourd'hui vos données entre vos appareils. Hors sauvegarde, export CSV et Amis (3.C), elles ne quittent pas votre appareil.
+## 3. Services de cartographie Apple Plans
 
-**Sauvegardes de l’appareil (sauvegarde iCloud ou ordinateur) :**  
-La base locale suit le comportement standard d'iOS. Si vous avez activé la sauvegarde globale de votre appareil (sur iCloud ou sur un ordinateur Mac/PC), les données locales de Stays sont intégrées à cette sauvegarde chiffrée gérée par Apple.
+Pour la recherche d'établissements et l'affichage des cartes, Stays utilise exclusivement les API natives Apple MapKit :
 
-### B. Services Apple de cartographie et de recherche (Plans / MapKit)
+- La recherche transmet vos termes textuels directement aux serveurs sécurisés d'Apple.
+- Stays ne collecte et ne sollicite jamais la géolocalisation GPS en temps réel de votre appareil.
 
-Pour faciliter la saisie de vos hôtels et afficher vos séjours sur une carte interactive, Stays utilise les API natives Apple MapKit :
+## 4. Amis : partage de vos séjours
 
-- **Recherche d’hôtels :** le texte saisi dans la barre de recherche (à partir de 2 caractères) est transmis directement et de manière chiffrée aux serveurs d'Apple pour vous suggérer des adresses.
-- **Géocodage inverse :** les coordonnées géographiques d'un hôtel sont transmises aux serveurs d'Apple pour déduire automatiquement la ville ou le pays associé lorsque ces informations manquent.
-- **Position de l’appareil :** Stays **ne demande pas et n’utilise pas la position géographique en temps réel** de votre appareil (aucune demande d'autorisation de géolocalisation n'est sollicitée auprès d'iOS).
+### Facultatif et désactivé par défaut
 
-Les requêtes sont traitées par Apple conformément à son propre [Engagement de confidentialité](https://www.apple.com/fr/legal/privacy/).
+Amis est disponible à partir d'iOS 26. Rien n'est publié tant que vous n'avez pas saisi votre prénom à la première ouverture de l'onglet Amis : un code à 6 chiffres est alors créé et publié avec ce prénom. Un séjour n'est lisible par une personne qu'après votre acceptation de sa demande.
 
-### C. Amis : partage de vos séjours (CloudKit)
+### Informations de séjour partagées
 
-La fonctionnalité **Amis** permet d'échanger vos séjours, de manière réciproque, avec les personnes dont vous avez accepté la demande. Elle est disponible à partir d'iOS 26.
+Une fois une demande acceptée, tous vos séjours non annulés (passés, en cours, à venir) sont lisibles par cet ami, et les siens par vous : nom de l'hôtel, ville, pays, position et fuseau de l'hôtel, marque, groupe, étoiles, dates, heures si précisées, et deux identifiants techniques sans signification.
 
-#### 1. Facultatif et désactivé par défaut
+### Jamais transmis
 
-Rien n'est publié tant que vous n'avez pas saisi votre prénom à la première ouverture de l'onglet Amis : un code à 6 chiffres est alors créé et publié avec ce prénom. Le prénom est vérifié sur votre appareil à la saisie (1 à 30 caractères ; lettres, espaces, tirets, apostrophes et points seulement ; ni chiffres, ni émojis, ni adresse ou lien, ni termes injurieux d'une liste locale). Un prénom reçu qui ne respecte pas ces règles est affiché « Ami ». Le reste de l'application fonctionne sans Amis. Un séjour n'est lisible par une personne qu'après votre acceptation de sa demande.
+Prix, devise et toute donnée financière, photos, notes, souvenirs, références de réservation, chambre, plateforme, voyageurs, avantages, conditions d'annulation et comptes de fidélité.
 
-#### 2. Informations de séjour partagées
+### Profil public et code ami
 
-Une fois une demande acceptée, **tous vos séjours non annulés** (passés, en cours et à venir) sont lisibles par cet ami, et les siens par vous. Il n'existe pas de partage séjour par séjour. Seuls ces champs sont transmis :
+Votre code (6 chiffres, qui peut donc être deviné : une demande n'ouvre rien sans votre acceptation), le prénom ou pseudo choisi et l'adresse technique de votre partage sont publiés dans la base publique du conteneur iCloud de Stays. Toute personne utilisant Stays et connaissant votre code ou l'identifiant technique de votre profil peut les lire, ainsi que l'identifiant opaque du compte qui les a créés. Cette adresse ne donne accès à aucun séjour sans votre acceptation. L'éditeur a techniquement accès à cette base, administrée avec les outils d'Apple.
 
-- nom de l'hôtel, ville, pays ;
-- position de l'hôtel (latitude et longitude) et fuseau horaire ;
-- marque, groupe hôtelier et nombre d'étoiles ;
-- dates d'arrivée et de départ, et heures si vous les avez précisées ;
-- deux identifiants techniques sans signification, propres à votre appareil (séjour et hôtel).
+### Identifiants iCloud reçus avec une demande
 
-**Jamais transmis :** prix, devise et toute donnée financière, photos, notes personnelles, souvenirs, références de réservation, type et numéro de chambre, plateforme de réservation, voyageurs, avantages hôteliers, conditions d'annulation.
+Lorsqu'une personne vous envoie une demande, Apple CloudKit transmet à votre appareil son nom et son e-mail ou téléphone iCloud, selon le cas. Il en va de même pour vos informations quand vous envoyez une demande, même si elle est refusée. Stays ne les affiche pas, ne les enregistre pas et ne les inscrit dans aucun journal : elles restent en mémoire le temps de traiter la demande. L'application rattache une demande à un profil grâce à une empreinte de l'identifiant opaque du compte. N'envoyez une demande qu'à une personne de confiance.
 
-Vos statistiques (séjours, nuits, pays) ne sont pas transmises : l'application de votre ami les calcule à partir des champs ci-dessus.
+### Où sont les données
 
-#### 3. Profil public et code ami
+Vos séjours partagés sont dans votre espace iCloud personnel et comptent dans votre stockage iCloud. Sur votre appareil restent votre code, votre prénom, et le prénom, le code et l'adresse de partage de vos amis. Les séjours de vos amis ne sont gardés qu'en mémoire. Stays n'exploite aucun serveur propre.
 
-Votre code ami (6 chiffres, par exemple 839201) permet à une personne de vous envoyer une demande. Il est publié dans la base publique du conteneur iCloud de Stays, avec le **prénom ou pseudo que vous avez choisi** et l'**adresse technique de votre partage**. Toute personne utilisant Stays et connaissant votre code, ou l'identifiant technique de votre profil, peut lire ces trois informations, ainsi que l'identifiant opaque du compte qui les a créées. Le code ne comptant que 6 chiffres, il peut être deviné : une demande envoyée avec votre code n'ouvre aucun séjour sans votre acceptation. Cette adresse ne donne accès à aucun séjour sans votre acceptation. Cette base est administrée avec les outils d'Apple : l'éditeur y a techniquement accès.
+### Notifications
 
-#### 4. Où sont les données
+Une fois votre code créé et avec votre accord, CloudKit peut vous envoyer une alerte neutre (« Amis : une demande d'ami ou une réponse vous attend. ») par le service de notifications d'Apple. Quand Stays est actif, il la remplace par une notification locale plus précise, créée sur votre appareil, qui peut contenir le prénom de l'ami concerné. Le jeton est géré par iOS et CloudKit, Stays ne le lit pas. Ces alertes n'ont ni garantie de délai ni garantie d'arrivée.
 
-Vos séjours partagés sont enregistrés dans votre espace iCloud personnel (zone privée partagée avec vos amis) et comptent dans votre stockage iCloud. Stays n'exploite aucun serveur propre. Sur votre appareil, l'application conserve votre code, votre prénom, ainsi que le prénom, le code et l'adresse de partage de vos amis. Les séjours de vos amis ne sont conservés qu'en mémoire, le temps d'utilisation de l'application.
+### Contrôle et suppression
 
-#### 5. Identifiants iCloud reçus avec une demande
+Le retrait d'un ami coupe l'accès dans les deux sens et efface la copie de ses séjours ; ce qui a déjà été vu ne peut pas être repris. « Effacer toutes mes données » (Réglages) supprime votre profil public, votre code, votre zone de séjours et votre partage, quitte les partages reçus et vérifie le résultat par relecture, puis efface les données de cet iPhone (voir section 6).
 
-Lorsqu'une personne vous envoie une demande, Apple CloudKit transmet à votre appareil des informations sur son compte iCloud : selon le cas, son nom et son adresse e-mail ou son numéro de téléphone iCloud. **Il en va de même pour vos informations lorsque vous envoyez une demande : la personne visée, même si elle refuse, peut les recevoir sur son appareil par ce mécanisme d'Apple.**
+### Blocage et signalement
 
-Stays n'affiche pas ces informations, ne les enregistre pas et ne les inscrit dans aucun journal. L'application les garde seulement en mémoire, le temps de traiter la demande. Pour rattacher une demande au bon profil, elle utilise l'identifiant opaque du compte iCloud, sous forme d'empreinte, conservée sur l'appareil. N'envoyez une demande qu'à une personne de confiance.
+« Bloquer » refuse une demande et bloque la personne sur votre partage par le mécanisme de CloudKit ; ses demandes suivantes sont écartées. « Retirer et bloquer » retire un ami dans les deux sens puis refuse d'office sa prochaine demande. « Signaler » prépare un courriel vers [support@staysapp.fr](mailto:support@staysapp.fr), que vous envoyez vous-même : il contient le code et le prénom affiché de la personne, le motif et vos précisions, sans séjour ni identité iCloud. Chaque signalement est examiné par l'éditeur sous 5 jours ouvrés, qui peut supprimer le profil public concerné ; les courriels sont conservés 12 mois.
 
-#### 6. Contrôle et suppression
+### Ancienne version du partage (Friends)
 
-- **Retrait d'un ami :** coupe l'accès dans les deux sens et efface de votre appareil la copie de ses séjours. Ce qui a déjà été vu ne peut pas être repris.
-- **« Supprimer mes données Amis » (Réglages) :** supprime votre profil public, votre zone de séjours et votre partage, quitte les partages reçus, puis vérifie le résultat par relecture et efface l'état local. Vos séjours restent sur votre appareil.
-- **Réinstallation :** votre profil restant sur iCloud, l'application retrouve votre code et vos amis à l'ouverture de l'onglet Amis.
+Si vous avez utilisé l'ancienne fonction Friends, ses données restent dans votre iCloud jusqu'à leur suppression : « Effacer toutes mes données » (Réglages) les recherche, les supprime, vérifie qu'il n'en reste rien et quitte les anciens partages reçus.
 
-#### 7. Blocage et signalement
+## 5. Notifications
 
-- **Bloquer une demande :** la demande est refusée et la personne est bloquée sur votre partage par le mécanisme de CloudKit (Apple) ; ses demandes suivantes sont écartées. Rien n'est partagé.
-- **Retirer et bloquer un ami :** l'accès est retiré dans les deux sens (voir 6), puis sa prochaine demande est refusée d'office et bloquée de la même façon.
-- **Persistance :** le blocage enregistré sur votre partage CloudKit demeure. La liste des personnes bloquées conservée sur votre appareil est effacée à la réinstallation de l'application ; « Supprimer mes données Amis » efface cette liste et supprime votre partage, donc les blocages qui y sont enregistrés.
-- **Signaler :** l'application prépare un courriel vers [support@staysapp.fr](mailto:support@staysapp.fr), que vous envoyez vous-même depuis votre app de messagerie. Il contient le code et le prénom affiché de la personne signalée, le motif choisi et vos précisions facultatives. Il ne contient aucun séjour ni aucune identité iCloud. Votre adresse e-mail, comme pour tout courriel, est visible par l'éditeur.
-- **Traitement :** chaque signalement est examiné manuellement par l'éditeur, qui peut supprimer le profil public concerné (code et prénom) de la base publique du conteneur iCloud de Stays (CloudKit, environnement de production).
-- **Délai de traitement :** les signalements sont traités dans un délai de 5 jours ouvrés.
-- **Conservation :** les courriels de signalement sont conservés 12 mois, puis supprimés, sauf conservation nécessaire pour répondre à une demande d'une autorité ou pour un litige.
+Toutes les notifications demandent votre accord préalable dans iOS et se désactivent dans les Réglages de l'iPhone.
 
-#### 8. Ancienne version du partage (Friends)
+- Rappels de séjour : programmés sur votre appareil (rappels par défaut et rappels personnalisés choisis dans Réglages › Rappels, désactivables séjour par séjour). Rien n'est envoyé hors de l'appareil.
+- Amis : voir la section 4.
 
-Les anciennes données de la fonction Friends, si vous l'avez utilisée, restent dans votre iCloud jusqu'à leur suppression. « Supprimer les anciennes données Friends d'iCloud » (Réglages) les recherche et les supprime.
+## 6. Droits et portabilité (RGPD)
 
-### D. Notifications
+Conformément à la réglementation européenne sur la protection des données :
 
-- **Locales :** Stays peut programmer des rappels sur votre appareil (veille de la fin de l'annulation gratuite, jour d'arrivée, jour de départ), avec votre accord préalable dans iOS. Rien n'est envoyé hors de l'appareil.
-- **Amis :** une fois votre code créé, et avec votre accord, CloudKit peut vous envoyer une alerte neutre (« Amis : une demande d'ami ou une réponse vous attend. ») par le service de notifications d'Apple lorsque vos données Amis changent. Quand Stays est actif, il remplace cette alerte par une notification locale plus précise, créée sur votre appareil, qui peut contenir le prénom de l'ami concerné (par exemple « Camille a accepté votre demande d'ami. »). Le jeton de notification est géré par iOS et CloudKit ; Stays ne le lit pas et ne le transmet à personne. Ces alertes n'ont ni garantie de délai ni garantie d'arrivée.
-- **Désactivation :** à tout moment dans Réglages de l'iPhone > Notifications > Stays.
+- Portabilité : vous pouvez exporter vos séjours au format CSV à tout moment depuis les Réglages.
+- Effacement : le bouton « Effacer toutes mes données » (Réglages, section « Effacement des données ») efface les séjours, photos, notes et réglages de cet iPhone, arrête le partage Amis (profil public, code, séjours partagés, partages reçus) et supprime vos données Amis et vos anciennes données Friends dans iCloud. Les données de l'iPhone ne sont effacées qu'une fois la suppression dans iCloud vérifiée ; sans connexion, vous pouvez effacer cet iPhone seul, puis relancer plus tard pour iCloud. Les exports déjà enregistrés ne sont pas concernés.
 
-### E. Exports, sauvegardes et portabilité (RGPD)
+## 7. Contact
 
-- **Export à la demande :** vous pouvez générer à tout moment un export de vos séjours au format CSV depuis les Réglages.
-- **Portabilité :** le fichier CSV contient vos séjours (hôtel, ville, pays, dates, réservation, prix, statut, privilèges) et peut être réimporté ; les photos et les notes n'y figurent pas.
-- **Nettoyage automatique :** les fichiers temporaires générés pour le partage iOS sont purgés au lancement suivant de l'application et lors de tout effacement des données.
+Pour toute question relative à la protection de vos données personnelles :
 
-### F. Modalités d’effacement des données
+- E-mail dédié : [privacy@staysapp.fr](mailto:privacy@staysapp.fr)
+- Assistance générale : [support@staysapp.fr](mailto:support@staysapp.fr)
 
-L'application propose des options transparentes et directes pour réinitialiser ou purger vos données :
+## 8. Site staysapp.fr
 
-1. **« Effacer les données de cet appareil » :** supprime immédiatement les bases locales, les photos et les historiques de célébration. Les séjours partagés avec vos amis sont retirés d'iCloud dès que possible ; vos amis restent dans Amis.
-2. **« Supprimer mes données Amis » :** supprime votre profil public, votre zone de séjours et vos partages (voir C.6), sans toucher à vos séjours.
-3. **« Arrêter Friends et effacer » :** supprime d'abord vos données Amis, puis les anciennes zones Friends et les partages reçus, et efface enfin les bases locales de l'appareil. Si une suppression en ligne n'est pas confirmée, rien d'autre n'est effacé.
+- Hébergement : le site est hébergé par GitHub Pages (GitHub, Inc.). À chaque visite, l'hébergeur reçoit les données techniques nécessaires à l'envoi des pages : adresse IP, date et heure, navigateur.
+- Aucun cookie, aucun outil de mesure d'audience, aucun script de pistage.
+- Le site n'enregistre rien dans votre navigateur (ni cookie, ni `localStorage`).
 
-## 4. Données liées au site web (staysapp.fr)
+## 9. Réclamation
 
-Le site web [https://staysapp.fr/](https://staysapp.fr/) fonctionne de manière indépendante de l'application iOS :
-
-- **Hébergement statique :** le site est hébergé via GitHub Pages (GitHub, Inc. / Microsoft Corporation). Lors de vos visites, l'infrastructure de l'hébergeur reçoit les données techniques d'acheminement des requêtes web (adresse IP, horodatage, agent utilisateur).
-- **Absence de traceurs et cookies :** aucun cookie publicitaire, aucun outil d'analyse d'audience tiers et aucun script de pistage n'est utilisé.
-- **Aucun stockage local :** le site n'enregistre rien dans votre navigateur (ni cookie, ni `localStorage`).
-
-## 5. Vos droits (Règlement Général sur la Protection des Données - RGPD)
-
-Conformément à la réglementation européenne sur la protection des données (RGPD) et à la loi française « Informatique et Libertés », vous disposez des droits suivants :
-
-- **Droit d'accès et de portabilité :** accès direct à vos données dans l'application et export en un clic au format CSV.
-- **Droit de rectification et d'effacement :** modification ou suppression directe de vos séjours, photos et profils directement dans l'interface de l'application.
-- **Droit de retrait du consentement :** retrait d'un ami ou suppression de vos données Amis à tout moment, avec suppression des données partagées sur CloudKit.
-
-Pour toute question ou pour exercer vos droits, vous pouvez contacter directement l'éditeur par courrier électronique à :
-**[privacy@staysapp.fr](mailto:privacy@staysapp.fr)** _(ou [support@staysapp.fr](mailto:support@staysapp.fr))_.
-
-En cas de litige non résolu, vous disposez également du droit d'introduire une réclamation auprès de l'autorité de contrôle compétente en France, la **CNIL (Commission Nationale de l'Informatique et des Libertés)** : [www.cnil.fr](https://www.cnil.fr/).
+Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (Commission nationale de l'informatique et des libertés) : [www.cnil.fr](https://www.cnil.fr/).

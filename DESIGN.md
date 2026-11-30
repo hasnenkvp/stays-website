@@ -47,7 +47,7 @@ typography:
 rounded:
   focus: '4px'
   panel: '16px'
-  shot: '12.5% / 5.75%'
+  icon: '22.37%'
   pill: '9999px'
 spacing:
   gutter: '20px'
@@ -85,10 +85,9 @@ components:
     textColor: '{colors.ink}'
   text-link:
     textColor: '{colors.accent}'
-  app-shot:
-    backgroundColor: '{colors.canvas}'
-    rounded: '{rounded.shot}'
-    width: '320px'
+  app-mockup:
+    backgroundColor: 'transparent'
+    width: '340px'
   toc-panel:
     backgroundColor: '{colors.canvas-alt}'
     rounded: '{rounded.panel}'
@@ -103,7 +102,7 @@ components:
 
 Un site sobre et précis, dans l'esprit des Human Interface Guidelines d'Apple : police système, un seul bleu, les captures réelles de l'app au premier plan. Le ton est celui d'un luxe discret, pour des voyageurs qui passent beaucoup de nuits à l'hôtel.
 
-La page d'accueil enchaîne un hero centré (titre, chapeau, badge App Store, capture Séjours), une grille de six tuiles (bento) qui présente les fonctions, une comparaison « Pourquoi pas un tableur ? », une FAQ courte et un rappel du téléchargement. Les sections sont séparées par un filet de 1 px et du vide (80 px, 112 à 128 px sur grand écran). Le site suit le mode clair ou sombre du système, en CSS seul (`prefers-color-scheme`), avec une capture claire et une capture sombre de chaque écran ; il n'y a ni bouton de thème, ni JavaScript de thème, ni rien d'enregistré dans le navigateur.
+La page d'accueil enchaîne un hero centré (titre, chapeau, badge App Store, capture Séjours), une grille de six tuiles (bento) qui présente les fonctions, une comparaison « Pourquoi pas un tableur ? », une FAQ courte et un rappel du téléchargement. Les sections sont séparées par un filet de 1 px et du vide (80 px, 112 à 128 px sur grand écran). Le site suit le mode clair ou sombre du système, en CSS seul (`prefers-color-scheme`), avec un mockup clair et un mockup sombre de chaque écran ; il n'y a ni bouton de thème, ni JavaScript de thème, ni rien d'enregistré dans le navigateur.
 
 L'effet verre (fond translucide flouté) est réservé à l'en-tête collant ; il devient un fond plein sous `prefers-reduced-transparency`. Les tuiles et la fin de page apparaissent au défilement, en CSS seul (`animation-timeline: view()`) : le contenu reste visible sans prise en charge, et l'effet est coupé sous `prefers-reduced-motion`. Les autres mouvements sont des transitions de couleur et d'opacité de 150 ms. Sous `prefers-contrast: more`, les gris, le bleu et les filets se renforcent.
 
@@ -111,7 +110,7 @@ L'effet verre (fond translucide flouté) est réservé à l'en-tête collant ; i
 
 - Fond blanc ou anthracite selon le système, un seul accent bleu, aucune couleur de marque décorative.
 - Police système Apple, trois graisses (400, 500, 600), titres serrés.
-- Les captures de l'app sont la seule image : droites, sans cadre de téléphone dessiné, jamais recadrées.
+- Les mockups d'iPhone de l'app sont la seule image, jamais recadrés : chacun porte son cadre et son ombre, en clair comme en sombre.
 - Les fonctions vivent dans des tuiles pleines aux grands coins ; ailleurs, filets fins et vide.
 - Un seul appel à l'action : le badge officiel App Store, relayé par « Télécharger » dans l'en-tête.
 
@@ -135,12 +134,12 @@ Une palette neutre et froide, presque monochrome, où un seul bleu système sign
 
 ### Mode sombre
 
-Sous `prefers-color-scheme: dark`, les jetons changent de valeur et chaque capture passe à sa version sombre (`<source media="(prefers-color-scheme: dark)">`).
+Sous `prefers-color-scheme: dark`, les jetons changent de valeur et chaque mockup passe à sa version sombre (`<source media="(prefers-color-scheme: dark)">`), au même format : rien ne bouge au changement de mode.
 
 - **Fond** (#161618) et **fond alterné** (#1e1e21).
 - **Texte** (#ececef, 15,3:1) et **texte secondaire** (#a0a0a8, 7,0:1).
 - **Accent** (#4c9eff, 6,6:1), survol #7ab6ff ; le texte du bouton principal passe en #161618 (6,6:1), le blanc n'atteignant pas 3:1 sur ce bleu.
-- **Filet** (#2e2e33) ; le filet des captures devient blanc à 10 % et leur ombre plus sombre.
+- **Filet** (#2e2e33) ; le filet de l'ombre de l'icône devient blanc à 10 % et son ombre plus sombre.
 
 ### Named Rules
 
@@ -187,7 +186,7 @@ Le système est plat. La profondeur n'existe que sur les captures de l'app (et l
 
 ### Shadow Vocabulary
 
-- **Ombre de capture** (`box-shadow: 0 0 0 1px rgb(24 24 32 / 0.07), 0 2px 4px rgb(24 24 32 / 0.04), 0 28px 56px -32px rgb(24 24 32 / 0.24)`) : un filet presque invisible, un contact court et une ombre portée longue et très douce. Captures, icône de l'app en fin d'accueil, lien d'évitement au focus.
+- **Ombre de l'icône** (`box-shadow: 0 0 0 1px rgb(24 24 32 / 0.07), 0 2px 4px rgb(24 24 32 / 0.04), 0 28px 56px -32px rgb(24 24 32 / 0.24)`) : un filet presque invisible, un contact court et une ombre portée longue et très douce. Icône de l'app en fin d'accueil, lien d'évitement au focus. Les mockups portent leur propre ombre.
 
 ### Named Rules
 
@@ -195,7 +194,7 @@ Le système est plat. La profondeur n'existe que sur les captures de l'app (et l
 
 ## Shapes
 
-Les formes viennent de l'iPhone. Les captures prennent le coin d'un écran d'iPhone en proportion (`12.5% / 5.75%`), quelle que soit leur taille, sans cadre de téléphone dessiné. Les boutons sont des pilules. Les tuiles ont des coins de 28 px ; le sommaire de la politique et l'icône de l'app en fin de page, 16 px. Le focus clavier est un contour bleu de 2 px décalé de 3 px, aux coins de 4 px. Les séparations sont des filets de 1 px, jamais des cadres.
+Les formes viennent de l'iPhone. Les mockups apportent le cadre de l'iPhone ; le site n'y ajoute ni coins ni ombre. Les boutons sont des pilules. Les tuiles ont des coins de 28 px ; le sommaire de la politique, 16 px. L'icône de l'app prend les coins d'une icône iOS (`app-icon`, 22,37 % du côté), à toutes les tailles. Le focus clavier est un contour bleu de 2 px décalé de 3 px, aux coins de 4 px. Les séparations sont des filets de 1 px, jamais des cadres.
 
 ## Components
 
@@ -216,7 +215,11 @@ Calmes et natifs, à la manière des boutons système d'iOS.
 
 - **Grille:** une colonne sur mobile ; 12 colonnes dès 1 024 px (7 + 5, 6 + 6, 6 + 6), 16 à 20 px d'écart.
 - **Surface:** fond de tuile (#f4f4f6, #1e1e21 en sombre), filet de 1 px à 70 %, coins de 28 px, sans ombre ; 24 px de marge intérieure, 32 px dès 640 px.
-- **Contenu:** titre en heading, texte en gris secondaire ; capture de 200 px à côté du texte dès 640 px, sous le texte dans les tuiles de demi-largeur dès 1 024 px ; tuile Passeport avec quatre chiffres en display à chiffres tabulaires ; tuiles texte avec une icône SVG en trait bleu de 28 px.
+- **Contenu:** titre en heading, texte en gris secondaire ; capture de 200 px à côté du texte dès 640 px, sous le texte dans les tuiles de demi-largeur dès 1 024 px ; cinq tuiles à capture (fiche, Stats, Passeport, Amis) et deux tuiles texte avec une icône SVG en trait bleu de 28 px (ajout rapide, 100 % local).
+
+### Sélecteur de langue
+
+- Deux liens texte « FR / EN » en petit texte, dans l'en-tête entre la navigation et « Télécharger » : langue courante à l'encre, l'autre en gris secondaire. Sous 640 px, seule l'autre langue est affichée. Aucun drapeau, aucun menu, aucun script ; rien n'est enregistré.
 
 ### Sommaire de la politique
 
@@ -228,7 +231,7 @@ Calmes et natifs, à la manière des boutons système d'iOS.
 
 ### Navigation
 
-- **En-tête:** collant, effet verre (fond à 72 % flouté et saturé, filet de 1 px en bas), marge haute `env(safe-area-inset-top)`. Logo (icône de 28 px et nom « Stays » en lead 600) à gauche ; à droite, Assistance et Confidentialité en petit texte 500 dès 640 px, puis une pilule bleue « Télécharger » de 32 px de haut dans une cible de 44 px.
+- **En-tête:** collant, effet verre (fond à 72 % flouté et saturé, filet de 1 px en bas), marge haute `env(safe-area-inset-top)`. Logo (icône de 28 px aux coins iOS avec un filet de 1 px, et nom « Stays » en lead 600) à gauche ; à droite, Assistance et Confidentialité en petit texte 500 dès 640 px, puis une pilule bleue « Télécharger » de 32 px de haut dans une cible de 44 px.
 - **Pied de page:** filet en haut, petit texte gris secondaire, liens qui passent à l'anthracite au survol.
 
 ### FAQ
@@ -237,17 +240,17 @@ Calmes et natifs, à la manière des boutons système d'iOS.
 
 ### Capture de l'app (signature)
 
-- Image réelle de l'app, droite, coins d'écran d'iPhone, ombre de capture, fond blanc. Jamais inclinée, jamais dans un cadre de téléphone, jamais recadrée en vignette. Une légende en petit texte gris signale les données d'exemple.
+- Mockup d'iPhone de l'app (cadre et ombre compris, fond transparent), au format 1320 × 2868, téléphone centré : droit dans les tuiles, incliné pour Séjours dans le hero. Le site n'ajoute ni coins, ni filet, ni ombre, et ne le recadre jamais en vignette. Une légende en petit texte gris signale les données d'exemple.
 
 ### Téléchargement
 
-- Badge officiel Apple « Télécharger dans l'App Store » (52 px de haut dans le hero et la fin de page), lien vers `APP_STORE_URL` (`src/config/stays.ts`) ; dessous, « Gratuit, pour iPhone » en petit texte gris précédé d'une icône d'iPhone en trait de 14 px.
+- Badge Apple « Télécharger dans l'App Store » / « Download on the App Store » selon la langue (52 px de haut dans le hero et la fin de page), lien vers `APP_STORE_URL` (`src/config/stays.ts`) ; dessous, « Gratuit, pour iPhone » en petit texte gris précédé d'une icône d'iPhone en trait de 14 px.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** montrer l'app par ses vraies captures, droites, aux coins `12.5% / 5.75%` avec l'ombre de capture.
+- **Do** montrer l'app par ses mockups d'iPhone, tels quels, en clair et en sombre.
 - **Do** réserver le bleu (#0066cc) aux liens, boutons, focus et à la sélection.
 - **Do** séparer les sections par un filet de 1 px (#e3e3e8) et 80 px de vide (128 px sur grand écran).
 - **Do** garder chaque paragraphe dans la mesure de 28rem et chaque titre court et équilibré.
@@ -257,9 +260,9 @@ Calmes et natifs, à la manière des boutons système d'iOS.
 ### Don't:
 
 - **Don't** ajouter de bouton de thème, de JavaScript de thème ou de `localStorage.theme` : le mode sombre suit le système, en CSS seul.
-- **Don't** dessiner de cadre d'iPhone ni incliner une capture.
+- **Don't** ajouter de cadre, de coins ou d'ombre CSS autour d'un mockup : il porte déjà les siens.
 - **Don't** poser de dégradé ou d'aplat coloré derrière le contenu, ni d'effet verre hors de l'en-tête.
 - **Don't** ombrer les tuiles : seules les captures ont une ombre.
-- **Don't** annoncer ce que l'app ne fait pas : pas de synchronisation iCloud des séjours, pas de programmes de fidélité, pas d'import depuis les mails.
+- **Don't** annoncer ce que l'app ne fait pas : pas de synchronisation iCloud des séjours, pas de suivi de points ou de statut de fidélité (seul le programme de l'hôtel est indiqué), pas d'import depuis les mails, aucun logo de groupe hôtelier.
 - **Don't** placer de surtitre (eyebrow) au-dessus des titres, ni de capitales espacées.
 - **Don't** utiliser de graisse au-delà de 600 ni de police autre que la pile système.

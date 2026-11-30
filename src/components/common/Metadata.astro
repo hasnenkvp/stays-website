@@ -9,6 +9,7 @@ import type { MetaData, MetaDataOpenGraph } from '~/types';
 import { getCanonical } from '~/utils/permalinks';
 
 import { adaptOpenGraphImages } from '~/utils/images';
+import { getLang, ogImage, ogLocale, ui } from '~/i18n';
 
 export interface Props extends MetaData {
   dontUseTitleTemplate?: boolean;
@@ -24,15 +25,20 @@ const {
   twitter = {},
 } = Astro.props;
 
+// Langue de la page : locale Open Graph, image de partage et texte alternatif.
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const imageAlt = ui[lang].ogImageAlt;
+
 const mergedOg: MetaDataOpenGraph = merge(
   {
     url: canonical,
     siteName: SITE?.name,
     images: [],
-    locale: I18N?.language || 'en',
+    locale: ogLocale[lang] || I18N?.language,
     type: 'website',
   },
   METADATA?.openGraph,
+  { images: [{ ...METADATA?.openGraph?.images?.[0], url: ogImage[lang] }] },
   { url: canonical, ...openGraph }
 );
 
@@ -62,7 +68,7 @@ function buildOpenGraph(og: MetaDataOpenGraph): SEOProps['openGraph'] | undefine
       url: imageUrl,
       width: firstImage?.width,
       height: firstImage?.height,
-      alt: 'Stays, carnet de séjours hôteliers pour iPhone : la liste des séjours et le Passeport',
+      alt: imageAlt,
     },
     ...(og.type === 'article' && og.article ? { article: og.article } : {}),
   };
@@ -78,7 +84,7 @@ const mergedTwitter = merge(
     title: fullTitle,
     description: description || METADATA?.description,
     image: firstImage?.url,
-    imageAlt: 'Stays, carnet de séjours hôteliers pour iPhone : la liste des séjours et le Passeport',
+    imageAlt,
   },
   METADATA?.twitter
     ? {

@@ -1,0 +1,43 @@
+---
+// Sélecteur de langue discret « FR / EN » : liens simples vers la même page dans l'autre langue,
+// sans JavaScript ni préférence enregistrée. Sur une page non traduite (404), il mène à l'accueil.
+// Sous 640 px, seule l'autre langue est affichée (« EN » sur une page française, « FR » sur une page anglaise).
+import { getAlternates, getLang, languages, localizePath, ui } from '~/i18n';
+
+export interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const lang = getLang(Astro.currentLocale, Astro.url.pathname);
+const alternates = getAlternates(Astro.url.pathname);
+const hrefFor = (code: (typeof languages)[number]) => alternates?.[code] ?? localizePath('/', code);
+---
+
+<ul class:list={['flex items-center text-small font-medium', className]} aria-label={ui[lang].langNav}>
+  {
+    languages.map((code, index) => (
+      // Sur mobile, seule l'autre langue est proposée : l'en-tête tient dans 320 px.
+      <li class:list={['items-center', code === lang ? 'hidden sm:flex' : 'flex']}>
+        {index > 0 && (
+          <span class="hidden text-ink-soft/60 sm:inline" aria-hidden="true">
+            /
+          </span>
+        )}
+        <a
+          href={hrefFor(code)}
+          hreflang={code}
+          lang={code}
+          aria-label={ui[lang].langNames[code]}
+          aria-current={code === lang ? 'true' : undefined}
+          class:list={[
+            'inline-flex min-h-11 min-w-9 items-center justify-center rounded-md px-1 transition-colors duration-150',
+            code === lang ? 'text-ink' : 'text-ink-soft hover:text-ink',
+          ]}
+        >
+          {code.toUpperCase()}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -7,9 +7,9 @@ site:
 # Métadonnées par défaut (SEO)
 metadata:
   title:
-    default: Stays — Carnet de séjours hôteliers pour iPhone
+    default: Stays — Suivi de séjours (iOS)
     template: '%s — Stays'
-  description: 'Stays réunit votre historique hôtelier sur iPhone : vos hôtels sur un globe, un passeport de voyage chiffré (nuits, pays, villes, chaînes) et le partage entre amis.'
+  description: 'Stays garde vos séjours d’hôtel sur votre iPhone : dates, adresse, référence, programme de fidélité, nuits et pays visités. Sans compte, sans publicité, consultable hors ligne.'
   robots:
     index: true
     follow: true
@@ -23,6 +23,7 @@ metadata:
   twitter:
     cardType: summary_large_image
 
+# Langue par défaut ; l'anglais est servi sous /en/ (astro.config.ts, src/i18n.ts).
 i18n:
   language: fr
   textDirection: ltr

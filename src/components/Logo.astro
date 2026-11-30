@@ -1,6 +1,7 @@
 ---
-// Icône de l'app et nom, dans la police système. L'icône est optimisée au build
-// (WebP en 1x, 2x et 3x) au lieu du PNG de 512 px.
+// Icône de l'app (build 36, rendu ictool de STAYA/AppIcon.icon) et nom, dans la police système.
+// L'icône est optimisée au build (WebP en 1x, 2x et 3x) ; coins iOS (app-icon) et filet d'un pixel,
+// pour que son fond blanc se détache de l'en-tête clair.
 import { Image } from 'astro:assets';
 import stayIcon from '~/assets/images/stays-icon.png';
 ---
@@ -14,7 +15,7 @@ import stayIcon from '~/assets/images/stays-icon.png';
     densities={[1, 2, 3]}
     format="webp"
     loading="eager"
-    class="h-7 w-7 rounded-[7px]"
+    class="app-icon h-7 w-7 ring-1 ring-black/8 dark:ring-white/10"
   />
   <span translate="no" class="text-lead font-semibold tracking-[-0.01em] text-ink">Stays</span>
 </span>

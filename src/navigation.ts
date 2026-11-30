@@ -1,20 +1,20 @@
-import { getPermalink } from './utils/permalinks';
 import { stays } from './config/stays';
+import { localizePath, ui, type Lang } from './i18n';
 
-// En-tête : les deux pages utiles hors de l'accueil.
-export const headerData = {
+// En-tête : les deux pages utiles hors de l'accueil, dans la langue de la page.
+export const getHeaderData = (lang: Lang) => ({
   links: [
-    { text: 'Assistance', href: getPermalink('/support') },
-    { text: 'Confidentialité', href: getPermalink('/privacy') },
+    { text: ui[lang].support, href: localizePath('/support/', lang) },
+    { text: ui[lang].privacy, href: localizePath('/privacy/', lang) },
   ],
-};
+});
 
 // Pied de page : une ligne, sans nom de personne.
-export const footerData = {
+export const getFooterData = (lang: Lang) => ({
   links: [
-    { text: 'Assistance', href: getPermalink('/support') },
-    { text: 'Confidentialité', href: getPermalink('/privacy') },
+    { text: ui[lang].support, href: localizePath('/support/', lang) },
+    { text: ui[lang].privacy, href: localizePath('/privacy/', lang) },
     { text: stays.supportEmail, href: `mailto:${stays.supportEmail}` },
   ],
   footNote: `© ${new Date().getFullYear()} Stays`,
-};
+});

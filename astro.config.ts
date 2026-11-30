@@ -25,6 +25,13 @@ export default defineConfig({
     inlineStylesheets: 'always',
   },
   trailingSlash: 'always',
+
+  // Français à la racine, anglais sous /en/ (src/i18n.ts liste les pages traduites).
+  i18n: {
+    locales: ['fr', 'en'],
+    defaultLocale: 'fr',
+    routing: { prefixDefaultLocale: false },
+  },
   server: {
     host: true,
     port: 4321,
@@ -38,7 +45,10 @@ export default defineConfig({
   },
 
   integrations: [
-    sitemap(),
+    // Plan du site : chaque page annonce son équivalent dans l'autre langue (xhtml:link hreflang).
+    sitemap({
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-US' } },
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.
