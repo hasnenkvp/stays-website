@@ -49,7 +49,7 @@ const copy = {
       'Stays sur iPhone : l’onglet Séjours, avec le Four Seasons Hotel George V, Paris en prochain séjour dans 7 jours, puis les séjours de décembre 2026.',
     sample: 'Captures réalisées avec des séjours d’exemple.',
     featuresTitle: 'Ce que fait Stays',
-    featuresLead: 'Une app native pour iPhone, en français et en anglais. Gratuite, sans publicité.',
+    featuresLead: 'Une app native pour iPhone, en français et en anglais. Sans abonnement ni publicité.',
     ficheTitle: 'La fiche du séjour.',
     ficheText:
       'Arrivée et départ, adresse, plan, référence de réservation, montant réglé. « Fiche Plans » ouvre l’hôtel dans Apple Plans pour appeler ou lancer l’itinéraire.',
@@ -116,7 +116,7 @@ const copy = {
     faqLeadBefore: 'D’autres réponses et l’adresse de l’assistance sur la ',
     faqLeadLink: 'page d’assistance',
     endTitle: 'Ajoutez votre prochain séjour.',
-    endText: 'Stays est gratuit, sans achat intégré ni abonnement.',
+    endText: 'Un achat unique sur l’App Store, sans abonnement ni publicité.',
   },
   en: {
     title: 'Stays — Hotel Stay Tracker for iOS',
@@ -130,7 +130,7 @@ const copy = {
       'Stays on iPhone: the Stays tab, with Four Seasons Hotel George V, Paris as the next stay in 7 days, followed by the December 2026 stays.',
     sample: 'Screenshots taken with sample stays.',
     featuresTitle: 'What Stays does',
-    featuresLead: 'A native iPhone app, in English and French. Free, with no ads.',
+    featuresLead: 'A native iPhone app, in English and French. No subscription, no ads.',
     ficheTitle: 'The stay page.',
     ficheText:
       'Check-in and check-out, address, map, booking reference, amount paid. “Place Card” opens the hotel in Apple Maps to call or get directions.',
@@ -196,7 +196,7 @@ const copy = {
     faqLeadBefore: 'More answers and the support address on the ',
     faqLeadLink: 'support page',
     endTitle: 'Add your next stay.',
-    endText: 'Stays is free, with no in-app purchases or subscription.',
+    endText: 'A one-time purchase on the App Store, with no subscription and no ads.',
   },
 }[lang];
 
@@ -241,7 +241,6 @@ const structuredData = [
     softwareRequirements: copy.requirements,
     applicationCategory: 'TravelApplication',
     inLanguage: ['fr', 'en'],
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
     publisher: { '@id': organizationId },
     // Lien de téléchargement annoncé seulement quand APP_STORE_URL est la vraie fiche.
     ...(isAppStoreUrlPlaceholder ? {} : { downloadUrl: getAppStoreUrl(lang), installUrl: getAppStoreUrl(lang) }),

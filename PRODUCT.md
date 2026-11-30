@@ -28,7 +28,7 @@ Un carnet personnel, pas une app de réservation : on ajoute ses séjours soi-m�
 
 - iPhone uniquement, iOS 18.6 minimum, en français et en anglais (depuis la build 35).
 - Amis : facultatif, demande iOS 26 et iCloud ; partage hôtel, ville, pays, emplacement, dates et heures, jamais prix, photos, notes ni références.
-- Gratuite : aucun achat intégré actif, aucun abonnement, aucune publicité.
+- Payante : achat unique sur l'App Store (prix non affiché sur le site), aucun achat intégré, aucun abonnement, aucune publicité.
 - Export CSV depuis les Réglages.
 - Partage : le Passeport crée une image à partager (rapport de nuits, passeport), enregistrable dans Photos.
 - Le site sort en même temps que l'app sur l'App Store : pas de bêta, de TestFlight ni de liste d'attente. Le badge App Store pointe vers `APP_STORE_URL` (`src/config/stays.ts`), à remplacer par la vraie fiche au lancement ; tant que l'identifiant fictif `id0000000000` est présent, le build l'indique.

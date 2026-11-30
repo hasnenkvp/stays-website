@@ -59,7 +59,7 @@ export const supportFaq: Record<Lang, FaqItem[]> = {
     },
     {
       q: 'Combien coûte Stays ?',
-      a: 'Rien. Stays ne propose ni achat intégré ni abonnement, et n’affiche aucune publicité.',
+      a: 'Stays est un achat unique sur l’App Store, sans abonnement ni publicité. Le prix de votre pays est indiqué sur sa fiche App Store.',
     },
     {
       q: 'Puis-je exporter mes séjours ?',
@@ -89,7 +89,7 @@ export const supportFaq: Record<Lang, FaqItem[]> = {
     },
     {
       q: 'How much does Stays cost?',
-      a: 'Nothing. Stays has no in-app purchases, no subscription and no ads.',
+      a: 'Stays is a one-time purchase on the App Store, with no subscription and no ads. The price for your country is shown on its App Store page.',
     },
     {
       q: 'Can I export my stays?',
@@ -107,7 +107,7 @@ export const homeFaq: Record<Lang, FaqItem[]> = {
     },
     {
       q: 'Combien coûte Stays ?',
-      a: 'Rien. Stays se télécharge gratuitement sur l’App Store, sans achat intégré, sans abonnement et sans publicité.',
+      a: 'Stays est un achat unique sur l’App Store, sans abonnement ni publicité. Le prix de votre pays est indiqué sur sa fiche App Store.',
     },
     {
       q: 'Stays fonctionne-t-elle sans connexion ?',
@@ -133,7 +133,7 @@ export const homeFaq: Record<Lang, FaqItem[]> = {
     },
     {
       q: 'How much does Stays cost?',
-      a: 'Nothing. Stays is a free download on the App Store, with no in-app purchases, no subscription and no ads.',
+      a: 'Stays is a one-time purchase on the App Store, with no subscription and no ads. The price for your country is shown on its App Store page.',
     },
     {
       q: 'Does Stays work offline?',

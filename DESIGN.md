@@ -244,7 +244,7 @@ Calmes et natifs, à la manière des boutons système d'iOS.
 
 ### Téléchargement
 
-- Badge Apple « Télécharger dans l'App Store » / « Download on the App Store » selon la langue (52 px de haut dans le hero et la fin de page), lien vers `APP_STORE_URL` (`src/config/stays.ts`) ; dessous, « Gratuit, pour iPhone » en petit texte gris précédé d'une icône d'iPhone en trait de 14 px.
+- Badge Apple « Télécharger dans l'App Store » / « Download on the App Store » selon la langue (52 px de haut dans le hero et la fin de page), lien vers `APP_STORE_URL` (`src/config/stays.ts`) ; dessous, « Achat unique, pour iPhone » (« One-time purchase, for iPhone ») en petit texte gris précédé d'une icône d'iPhone en trait de 14 px.
 
 ## Do's and Don'ts
 
