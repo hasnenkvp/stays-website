@@ -15,7 +15,7 @@ l'en-tête propose un sélecteur FR / EN.
 | `/support/` · `/en/support/` | `src/components/pages/SupportPage.astro`           | Assistance (URL d'assistance App Store Connect)                         |
 | `/press/` · `/en/press/`     | `src/components/pages/PressPage.astro`             | Presse : pitch, faits clés, press kit, vidéos de démo                   |
 | `/privacy/` · `/en/privacy/` | `src/pages/privacy.md` · `src/pages/en/privacy.md` | Politique de confidentialité (URL de confidentialité App Store Connect) |
-| `/404.html`                  | `src/pages/404.astro`                              | Page introuvable (français puis anglais)                                |
+| `/404.html`                  | `src/pages/404.astro`                              | Page introuvable, entièrement en anglais (en-tête et pied compris)      |
 
 Les fichiers de `src/pages/` et `src/pages/en/` ne font qu'appeler le composant de page avec sa langue. Les textes
 communs (en-tête, pied de page, composants) sont dans `src/i18n.ts`.

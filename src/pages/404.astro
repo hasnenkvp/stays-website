@@ -1,32 +1,188 @@
 ---
-// Page d'erreur unique de GitHub Pages, servie pour toute adresse inconnue, en français comme sous /en/ :
-// message en français, puis en anglais.
+// Page d'erreur unique de GitHub Pages, servie pour toute adresse inconnue, en français comme sous /en/.
+// Elle est entièrement en anglais, en-tête et pied de page compris (getLang, src/i18n.ts) : la photo d'une porte
+// occupe l'écran sous l'en-tête, et tout le contenu tient sur l'accroche-porte.
+import { Image } from 'astro:assets';
 import Layout from '~/layouts/PageLayout.astro';
-import Button from '~/components/stays/Button.astro';
+import stayIcon from '~/assets/images/stays-icon.png';
 import { localizePath } from '~/i18n';
 
 const metadata = {
-  title: 'Page non trouvée — Stays',
+  title: 'Room 404 not found — Stays',
   ignoreTitleTemplate: true,
+  // Pas d'adresse canonique : la page répond à toutes les adresses inconnues.
+  canonical: null,
+  // Page non indexée : écrit <meta name="robots" content="noindex, …"> dans le <head> ; ses liens restent suivis.
   robots: {
     index: false,
-    follow: false,
+    follow: true,
   },
 };
 ---
 
 <Layout metadata={metadata}>
-  <section class="page-shell flex flex-col items-center pt-16 pb-24 text-center sm:pt-24 lg:pt-32 lg:pb-40">
-    <h1 class="text-display text-ink text-balance">Page introuvable</h1>
-    <p class="mt-5 max-w-[32rem] text-lead text-ink-soft text-pretty">
-      L’adresse demandée n’existe pas ou a été déplacée.
-    </p>
-    <p lang="en" class="mt-2 max-w-[32rem] text-ink-soft text-pretty">
-      Page not found: this address doesn’t exist or has moved.
-    </p>
-    <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-      <Button variant="primary" href={localizePath('/', 'fr')}>Retour à l’accueil</Button>
-      <Button variant="secondary" href={localizePath('/', 'en')} lang="en" hreflang="en">English home</Button>
+  <div class="door">
+    <div class="door-stage">
+      <!-- Photo décorative : le contenu est dans la page, par-dessus. -->
+      <img
+        src="/images/404-door-hanger.webp"
+        alt=""
+        width="1376"
+        height="768"
+        class="door-photo"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="door-card">
+        <div class="door-content">
+          <p class="door-brand">
+            <Image
+              src={stayIcon}
+              alt=""
+              width={80}
+              height={80}
+              densities={[1, 2, 3]}
+              format="webp"
+              loading="eager"
+              class="app-icon door-icon"
+            />
+            <span translate="no">Stays</span>
+          </p>
+          <h1 class="door-title">Room 404</h1>
+          <p class="door-note">This page has checked out.</p>
+          <a href={localizePath('/', 'en')} class="door-button">Back to homepage</a>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 </Layout>
+
+<style>
+  /* Tout l'écran sous l'en-tête (56 px et son filet). Planchers et plafond pour que l'accroche-porte reste
+     entier et assez grand : 25rem de haut sur un écran bas (paysage : la page défile un peu), au moins 34 % de
+     la largeur sur un écran très large, au plus 240 % sur un écran très étroit et haut. */
+  .door {
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+    width: 100%;
+    height: max(25rem, 34vw, min(100svh - 3.5rem - 1px - env(safe-area-inset-top), 240vw));
+    background-color: #2a2421;
+  }
+
+  /* La scène reproduit un « object-fit: cover » : les repères en % suivent ainsi la photo à tout format.
+     Elle est centrée en largeur, et en hauteur sur l'accroche-porte (64,5 %), sans jamais laisser de vide. */
+  .door-stage {
+    --stage-width: max(100cqw, 100cqh * 1376 / 768);
+    --stage-height: max(100cqh, 100cqw * 768 / 1376);
+    position: absolute;
+    width: var(--stage-width);
+    height: var(--stage-height);
+    left: calc((100cqw - var(--stage-width)) / 2);
+    top: clamp(100cqh - var(--stage-height), 50cqh - 0.645 * var(--stage-height), 0px);
+  }
+
+  .door-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  /* Partie pleine de l'accroche-porte, sous la poignée, mesurée sur la photo (1376 × 768 px) :
+     de x 540 à 830 et de y 275 à 716. Le contenu se dimensionne sur sa largeur (cqi). */
+  .door-card {
+    position: absolute;
+    left: calc(540 / 1376 * 100%);
+    top: calc(275 / 768 * 100%);
+    width: calc(290 / 1376 * 100%);
+    height: calc(441 / 768 * 100%);
+    container-type: inline-size;
+  }
+
+  /* Encres et bleu fixes : le carton est clair dans les deux modes, les jetons du mode sombre n'y ont pas
+     leur place. Chaque taille suit le carton, entre un minimum lisible et un maximum. */
+  .door-content {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 5cqi;
+    color: #2b2b30;
+    text-align: center;
+  }
+
+  .door-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: min(2.5cqi, 0.625rem);
+    font-size: clamp(0.75rem, 9cqi, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .door-content :global(.door-icon) {
+    width: min(21cqi, 5rem);
+    height: min(21cqi, 5rem);
+    box-shadow:
+      0 0 0 1px rgb(24 24 32 / 0.1),
+      0 2px 6px rgb(24 24 32 / 0.12);
+  }
+
+  .door-title {
+    margin-top: min(8cqi, 2rem);
+    font-size: min(18cqi, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .door-note {
+    margin-top: min(3cqi, 0.75rem);
+    font-size: clamp(0.75rem, 7.4cqi, 1.375rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  /* Bouton bleu système, cible tactile d'au moins 44 px. */
+  .door-button {
+    display: inline-flex;
+    min-height: max(44px, min(16cqi, 3.5rem));
+    align-items: center;
+    justify-content: center;
+    margin-top: min(9cqi, 2rem);
+    padding-inline: clamp(0.625rem, 7cqi, 1.75rem);
+    border-radius: 999px;
+    background-color: #0066cc;
+    color: #ffffff;
+    font-size: clamp(0.75rem, 7.4cqi, 1.1875rem);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 150ms ease-out;
+  }
+
+  .door-button:hover {
+    background-color: #0052a3;
+  }
+
+  .door-button:focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+
+  @media (prefers-contrast: more) {
+    .door-content {
+      color: #000000;
+    }
+
+    .door-button {
+      background-color: #004c99;
+      color: #ffffff;
+    }
+  }
+</style>

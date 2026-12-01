@@ -9,8 +9,10 @@ export const defaultLang: Lang = 'fr';
 /** Pages traduites, chemin sans préfixe de langue. */
 const bilingualPaths = ['/', '/press/', '/privacy/', '/support/'];
 
-/** Langue d'une page, d'après `Astro.currentLocale` (i18n d'Astro) ou le chemin. */
+/** Langue d'une page, d'après `Astro.currentLocale` (i18n d'Astro) ou le chemin. La 404, unique pour tout le site,
+    est en anglais ; ce cas passe en premier, car Astro lui attribue la langue par défaut. */
 export const getLang = (locale: string | undefined, pathname = ''): Lang => {
+  if (/^\/404(\/|\.html)?$/.test(pathname)) return 'en';
   if (locale === 'en' || locale === 'fr') return locale;
   return /^\/en(\/|$)/.test(pathname) ? 'en' : defaultLang;
 };

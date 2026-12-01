@@ -44,7 +44,8 @@ export interface MetaData {
   title?: string;
   ignoreTitleTemplate?: boolean;
 
-  canonical?: string;
+  /** `null` : aucune balise canonical (page 404). */
+  canonical?: string | null;
 
   robots?: MetaDataRobots;
 

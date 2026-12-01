@@ -18,7 +18,7 @@ export interface Props extends MetaData {
 const {
   title,
   ignoreTitleTemplate = false,
-  canonical = String(getCanonical(String(Astro.url.pathname))),
+  canonical,
   robots = {},
   description,
   openGraph = {},
@@ -29,9 +29,12 @@ const {
 const lang = getLang(Astro.currentLocale, Astro.url.pathname);
 const imageAlt = ui[lang].ogImageAlt;
 
+// Adresse de la page : canonique et og:url. `canonical: null` retire la seule balise canonical.
+const pageUrl = canonical || String(getCanonical(String(Astro.url.pathname)));
+
 const mergedOg: MetaDataOpenGraph = merge(
   {
-    url: canonical,
+    url: pageUrl,
     siteName: SITE?.name,
     images: [],
     locale: ogLocale[lang] || I18N?.language,
@@ -39,7 +42,7 @@ const mergedOg: MetaDataOpenGraph = merge(
   },
   METADATA?.openGraph,
   { images: [{ ...METADATA?.openGraph?.images?.[0], url: ogImage[lang] }] },
-  { url: canonical, ...openGraph }
+  { url: pageUrl, ...openGraph }
 );
 
 const adaptedOg = await adaptOpenGraphImages(mergedOg, Astro.site);
@@ -105,7 +108,7 @@ const mergedTwitter = merge(
 const seoProps: SEOProps = {
   title: title || METADATA?.title?.default || '',
   titleTemplate: ignoreTitleTemplate ? '%s' : METADATA?.title?.template || '%s',
-  canonical: canonical,
+  canonical: canonical === null ? null : pageUrl,
   noindex:
     typeof robots?.index !== 'undefined'
       ? !robots.index
