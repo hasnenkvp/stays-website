@@ -31,7 +31,7 @@ Un carnet personnel, pas une app de réservation : on ajoute ses séjours soi-m�
 - Payante : achat unique sur l'App Store (prix non affiché sur le site), aucun achat intégré, aucun abonnement, aucune publicité.
 - Export CSV depuis les Réglages.
 - Partage : le Passeport crée une image à partager (rapport de nuits, passeport), enregistrable dans Photos.
-- Le site sort en même temps que l'app sur l'App Store : pas de bêta, de TestFlight ni de liste d'attente. Le badge App Store pointe vers `APP_STORE_URL` (`src/config/stays.ts`), à remplacer par la vraie fiche au lancement ; tant que l'identifiant fictif `id0000000000` est présent, le build l'indique.
+- Le site sort en même temps que l'app sur l'App Store : pas de bêta, de TestFlight ni de liste d'attente. Le badge App Store, le bouton de l'en-tête et la bannière Safari utilisent l'identifiant Apple `APP_ID` (`src/config/stays.ts`).
 - Programme de fidélité : la fiche d'un séjour indique le programme de l'hôtel (reconnu d'après son nom, ou choisi à la main). Aucun compte, point ni statut de fidélité n'est suivi.
 - Effacement : un seul bouton, « Effacer toutes mes données » (« Erase All My Data »), dans Réglages › Effacement des données.
 - Logos de groupes hôteliers : absents de la build Distribution et des captures V2 ; le site n'en montre ni n'en annonce aucun.

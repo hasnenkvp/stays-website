@@ -1,24 +1,19 @@
 // Réglages propres à Stays, lus par les pages et composants du site.
 import type { Lang } from '~/i18n';
 
-// URL de la fiche App Store de Stays : À REMPLACER au lancement par la vraie adresse
-// (App Store Connect > Informations sur l'app > Identifiant Apple, au format id1234567890).
-// Tant que l'identifiant fictif id0000000000 est présent, le build affiche un avertissement
-// et les données structurées n'annoncent pas de lien de téléchargement.
-export const APP_STORE_URL = 'https://apps.apple.com/fr/app/stays/id0000000000';
-export const isAppStoreUrlPlaceholder = APP_STORE_URL.includes('id0000000000');
-if (isAppStoreUrlPlaceholder && import.meta.env.PROD) {
-  console.warn('[stays] APP_STORE_URL contient encore l’identifiant fictif id0000000000 (src/config/stays.ts).');
-}
+/** Identifiant Apple de Stays (App Store Connect > Informations sur l'app > Identifiant Apple). */
+export const APP_ID = '6826688598';
 
-/** Fiche App Store : boutique française en français ; sans pays en anglais (Apple choisit la boutique du visiteur). */
-export const getAppStoreUrl = (lang: Lang) =>
-  lang === 'fr' ? APP_STORE_URL : APP_STORE_URL.replace('/fr/app/', '/app/');
+/** Fiche App Store, sans code de pays : Apple ouvre la boutique du visiteur. */
+export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_ID}`;
 
-/** Badge officiel Apple de chaque langue (Apple Marketing Tools), dans public/, et sa largeur pour 40 de haut. */
-export const appStoreBadge: Record<Lang, { src: string; width: number }> = {
-  fr: { src: '/app-store-badge-fr.svg', width: 127 }, // Apple, FR, noir (100517)
-  en: { src: '/app-store-badge-en.svg', width: 120 }, // Apple, US-UK, noir (092917)
+/** Badges officiels Apple de chaque langue (Apple Marketing Tools), dans public/ : noir en mode clair,
+    blanc en mode sombre. La largeur vaut pour 40 de haut. */
+export const appStoreBadge: Record<Lang, { src: string; darkSrc: string; width: number }> = {
+  // FR : noir (100517), blanc (100217).
+  fr: { src: '/app-store-badge-fr.svg', darkSrc: '/app-store-badge-fr-white.svg', width: 127 },
+  // US-UK : noir et blanc (092917).
+  en: { src: '/app-store-badge-en.svg', darkSrc: '/app-store-badge-en-white.svg', width: 120 },
 };
 
 type FaqItem = { q: string; a: string };
@@ -26,9 +21,11 @@ type FaqItem = { q: string; a: string };
 export const stays = {
   siteUrl: 'https://staysapp.fr',
   appStoreUrl: APP_STORE_URL,
-  appStoreId: '', // identifiant numérique de l'app (sans « id ») : active la bannière Safari apple-itunes-app
+  appStoreId: APP_ID, // active la bannière Safari apple-itunes-app (CommonMeta.astro)
   supportEmail: 'support@staysapp.fr',
   privacyEmail: 'privacy@staysapp.fr', // contact « données personnelles » de la politique de confidentialité
+  pressEmail: 'support@staysapp.fr', // contact presse de /press/
+  developerName: 'Hasnen Nourah',
   // Délai de réponse annoncé sur /support/ et dans la politique.
   supportResponseTime: { fr: '5 jours ouvrés', en: '5 business days' } satisfies Record<Lang, string>,
 };

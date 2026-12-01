@@ -1,10 +1,7 @@
 ---
-// Badge officiel Apple « Télécharger dans l'App Store » / « Download on the App Store », lien vers la fiche de Stays.
-// L'URL vient de APP_STORE_URL (src/config/stays.ts). Si le badge anglais manque dans public/,
-// la page anglaise affiche le badge français et le build le signale.
-import fs from 'node:fs';
-import path from 'node:path';
-import { appStoreBadge, getAppStoreUrl } from '~/config/stays';
+// Badge officiel Apple « Télécharger dans l'App Store » / « Download on the App Store », lien vers la fiche de Stays :
+// noir en mode clair, blanc en mode sombre. L'adresse et les fichiers viennent de src/config/stays.ts.
+import { APP_STORE_URL, appStoreBadge } from '~/config/stays';
 import { getLang, ui } from '~/i18n';
 
 export interface Props {
@@ -15,27 +12,25 @@ export interface Props {
 
 const { class: className = '', size = 'md' } = Astro.props;
 const lang = getLang(Astro.currentLocale, Astro.url.pathname);
-
-const hasBadge = (file: string) => fs.existsSync(path.join(process.cwd(), 'public', file));
-const badgeLang = hasBadge(appStoreBadge[lang].src) ? lang : 'fr';
-if (badgeLang !== lang) {
-  console.warn(
-    `[stays] Badge App Store manquant : public${appStoreBadge[lang].src} (badge français affiché à la place).`
-  );
-}
+const badge = appStoreBadge[lang];
 ---
 
 <a
-  href={getAppStoreUrl(lang)}
+  href={APP_STORE_URL}
+  target="_blank"
+  rel="noopener noreferrer"
   class:list={['inline-block rounded-[10px] transition-opacity duration-150 hover:opacity-80', className]}
 >
-  <img
-    src={appStoreBadge[badgeLang].src}
-    alt={ui[badgeLang].badgeAlt}
-    width={appStoreBadge[badgeLang].width}
-    height="40"
-    class:list={['block w-auto', size === 'lg' ? 'h-[52px]' : 'h-11']}
-    loading="eager"
-    decoding="async"
-  />
+  <picture>
+    <source srcset={badge.darkSrc} media="(prefers-color-scheme: dark)" />
+    <img
+      src={badge.src}
+      alt={ui[lang].badgeAlt}
+      width={badge.width}
+      height="40"
+      class:list={['block w-auto', size === 'lg' ? 'h-[52px]' : 'h-11']}
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
 </a>
