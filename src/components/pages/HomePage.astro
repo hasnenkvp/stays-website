@@ -9,7 +9,7 @@ import Availability from '~/components/stays/Availability.astro';
 import Faq from '~/components/stays/Faq.astro';
 import { Image } from 'astro:assets';
 import stayIcon from '~/assets/images/stays-icon.png';
-import { getAppStoreUrl, homeFaq, isAppStoreUrlPlaceholder } from '~/config/stays';
+import { APP_STORE_URL, homeFaq } from '~/config/stays';
 import { localizePath, type Lang } from '~/i18n';
 import { SITE } from 'astrowind:config';
 
@@ -242,8 +242,8 @@ const structuredData = [
     applicationCategory: 'TravelApplication',
     inLanguage: ['fr', 'en'],
     publisher: { '@id': organizationId },
-    // Lien de téléchargement annoncé seulement quand APP_STORE_URL est la vraie fiche.
-    ...(isAppStoreUrlPlaceholder ? {} : { downloadUrl: getAppStoreUrl(lang), installUrl: getAppStoreUrl(lang) }),
+    downloadUrl: APP_STORE_URL,
+    installUrl: APP_STORE_URL,
   },
 ];
 

@@ -13,8 +13,9 @@ l'en-tête propose un sélecteur FR / EN.
 | ---------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
 | `/` · `/en/`                 | `src/components/pages/HomePage.astro`              | Présentation de l'app                                                   |
 | `/support/` · `/en/support/` | `src/components/pages/SupportPage.astro`           | Assistance (URL d'assistance App Store Connect)                         |
+| `/press/` · `/en/press/`     | `src/components/pages/PressPage.astro`             | Presse : pitch, faits clés, press kit, vidéos de démo                   |
 | `/privacy/` · `/en/privacy/` | `src/pages/privacy.md` · `src/pages/en/privacy.md` | Politique de confidentialité (URL de confidentialité App Store Connect) |
-| `/404.html`                  | `src/pages/404.astro`                              | Page introuvable (français puis anglais)                                |
+| `/404.html`                  | `src/pages/404.astro`                              | Page introuvable, entièrement en anglais (en-tête et pied compris)      |
 
 Les fichiers de `src/pages/` et `src/pages/en/` ne font qu'appeler le composant de page avec sa langue. Les textes
 communs (en-tête, pied de page, composants) sont dans `src/i18n.ts`.
@@ -28,10 +29,15 @@ Captures : `src/assets/images/app/fr/` et `src/assets/images/app/en/`, une versi
 (`-dark`) de chaque écran : mockups d'iPhone (cadre et ombre compris, fond transparent), recadrés sur le téléphone
 au format 1320 × 2868, l'ombre fondue jusqu'au bord de l'image. Images de partage : `public/og-image.png` (FR) et `public/og-image-en.png` (EN).
 
+Press kit : `public/press/stays-press-kit.zip` (icône 3072 px, visuel d'en-tête, 5 captures FR et 5 EN, copiés de
+`~/Developer/stays-appstore-assets/`) ; les aperçus de la page sont dans `src/assets/images/press/`. À régénérer
+ensemble si ces visuels changent. Vidéos de démo : déposer les fichiers `.mp4` dans `public/press/videos/`, puis
+commiter et pousser ; la section apparaît dès qu'il y en a au moins un, dans l'ordre des noms de fichiers.
+
 ## Réglages du site
 
-- `src/config/stays.ts` : adresses e-mail, lien et identifiant App Store, badges App Store par langue, questions
-  fréquentes (FR et EN).
+- `src/config/stays.ts` : adresses e-mail (dont le contact presse), identifiant et lien App Store, badges App Store par
+  langue, questions fréquentes (FR et EN).
 - `src/i18n.ts` : langues, chemins traduits, textes communs, images de partage.
 - `src/config.yaml` : nom, domaine, métadonnées par défaut, langue, thème.
 - `src/navigation.ts` : liens de l'en-tête et du pied de page.

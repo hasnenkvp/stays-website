@@ -1,7 +1,7 @@
 ---
 import Logo from '~/components/Logo.astro';
 import LanguageSwitcher from '~/components/widgets/LanguageSwitcher.astro';
-import { getAppStoreUrl } from '~/config/stays';
+import { APP_STORE_URL } from '~/config/stays';
 import { getLang, localizePath, ui } from '~/i18n';
 
 export interface Props {
@@ -50,7 +50,12 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/?$/, '/');
         </ul>
       </nav>
       <LanguageSwitcher />
-      <a href={getAppStoreUrl(lang)} class="group inline-flex min-h-11 items-center rounded-full px-1">
+      <a
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex min-h-11 items-center rounded-full px-1"
+      >
         <span
           class="inline-flex h-8 items-center rounded-full bg-accent px-3.5 text-small font-medium text-on-accent transition-colors duration-150 group-hover:bg-accent-strong"
         >
