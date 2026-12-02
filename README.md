@@ -13,7 +13,7 @@ l'en-tête propose un sélecteur FR / EN.
 | ---------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
 | `/` · `/en/`                 | `src/components/pages/HomePage.astro`              | Présentation de l'app                                                   |
 | `/support/` · `/en/support/` | `src/components/pages/SupportPage.astro`           | Assistance (URL d'assistance App Store Connect)                         |
-| `/press/` · `/en/press/`     | `src/components/pages/PressPage.astro`             | Presse : pitch, faits clés, press kit, vidéos de démo                   |
+| `/press/` · `/en/press/`     | `src/components/pages/PressPage.astro`             | Presse : fiche technique, textes à citer, press kit, contact, vidéos    |
 | `/privacy/` · `/en/privacy/` | `src/pages/privacy.md` · `src/pages/en/privacy.md` | Politique de confidentialité (URL de confidentialité App Store Connect) |
 | `/404.html`                  | `src/pages/404.astro`                              | Page introuvable, entièrement en anglais (en-tête et pied compris)      |
 
