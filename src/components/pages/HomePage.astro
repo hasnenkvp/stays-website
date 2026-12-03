@@ -8,7 +8,7 @@ import AppScreenshot from '~/components/stays/AppScreenshot.astro';
 import Availability from '~/components/stays/Availability.astro';
 import Faq from '~/components/stays/Faq.astro';
 import { Image } from 'astro:assets';
-import stayIcon from '~/assets/images/stays-icon.png';
+import stayCards from '~/assets/images/stays-cards.png';
 import { APP_STORE_URL, homeFaq } from '~/config/stays';
 import { localizePath, type Lang } from '~/i18n';
 import { SITE } from 'astrowind:config';
@@ -32,9 +32,12 @@ const shot = (name: string) => {
 
 const sejours = shot('01-sejours');
 const fiche = shot('02-fiche-sejour');
-const stats = shot('03-stats');
+const statsShot = shot('03-stats');
 const passeport = shot('04-passeport');
 const amis = shot('05-amis');
+// La page de tampons n’existe qu’en une version : l’écran du Passeport est le même en clair et en sombre.
+const tampons = shotFiles[`/src/assets/images/app/${lang}/06-tampons.png`]?.default;
+if (!tampons) throw new Error(`Capture manquante : src/assets/images/app/${lang}/06-tampons.png`);
 
 const copy = {
   fr: {
@@ -42,80 +45,78 @@ const copy = {
     description:
       'Stays garde vos séjours d’hôtel sur votre iPhone : dates, adresse, référence, programme de fidélité, nuits et pays visités. Sans compte, sans publicité, consultable hors ligne.',
     requirements: 'iOS 18.6 ou version ultérieure',
-    heroTitle: ['Chaque hôtel,', 'chaque nuit,', 'au même endroit.'],
-    heroLead:
-      'Le suivi de vos séjours à l’hôtel, sur iPhone. Dates, adresse, référence de réservation et programme de fidélité restent sur votre iPhone et s’ouvrent sans connexion.',
+    heroTitle: ['Chaque hôtel,', 'chaque nuit.'],
+    heroLead: 'Vos séjours d’hôtel sur votre iPhone, même sans connexion.',
     heroAlt:
       'Stays sur iPhone : l’onglet Séjours, avec le Four Seasons Hotel George V, Paris en prochain séjour dans 7 jours, puis les séjours de décembre 2026.',
-    sample: 'Captures réalisées avec des séjours d’exemple.',
-    featuresTitle: 'Ce que fait Stays',
-    featuresLead: 'Une app native pour iPhone, en français et en anglais. Sans abonnement ni publicité.',
-    ficheTitle: 'La fiche du séjour.',
+    cardsLabel: 'Exemples de ce que Stays garde sous la main',
+    cards: [
+      { title: 'Arrivée lundi dès 15:00', text: 'Four Seasons George V, Paris' },
+      { title: 'Annulation gratuite', text: 'Un rappel avant la fin du délai' },
+      { title: 'Référence FS2603917', text: 'À copier à la réception' },
+      { title: 'Camille est à Santorin', text: 'Séjour en cours · 5 nuits' },
+    ],
+    sample: ['Captures', ' et cartes', ' tirées de séjours d’exemple.'],
+    barLabel: 'Les trois moments d’un séjour',
+    beforeId: 'avant',
+    dayId: 'jour-j',
+    afterId: 'apres',
+    before: 'Avant',
+    day: 'Le jour J',
+    after: 'Après',
+    beforeTitle: 'Avant de partir, tout est rangé.',
+    beforeLead: 'Vous ajoutez chaque séjour vous-même, où que vous l’ayez réservé.',
+    addTitle: 'Cherchez l’hôtel. Le reste se remplit.',
+    addText:
+      'Stays le trouve dans Plans et complète la ville, le pays, la marque et le programme de fidélité quand il les reconnaît. Un hôtel indépendant s’ajoute aussi, au besoin à la main.',
+    addFields: ['Ville', 'Pays', 'Marque', 'Programme de fidélité'],
+    csv: 'Un historique dans un tableur ? Importez-le depuis un fichier CSV.',
+    remindTitle: 'Trois rappels, si vous les voulez.',
+    reminders: ['Fin de l’annulation gratuite', 'Jour de l’arrivée', 'Jour du départ'],
+    remindNote: 'Ils ne partent qu’avec votre accord.',
+    dayTitle: 'À la réception, tout est déjà là.',
+    dayLead: 'Aucun mail à retrouver : la fiche du séjour s’ouvre sur l’iPhone, même hors ligne.',
+    ficheTitle: 'La référence, d’un toucher.',
     ficheText:
       'Arrivée et départ, adresse, plan, référence de réservation, montant réglé. « Fiche Plans » ouvre l’hôtel dans Apple Plans pour appeler ou lancer l’itinéraire.',
-    ficheNote:
-      'Avec votre accord, un rappel avant la fin de l’annulation gratuite, le jour de l’arrivée et le jour du départ.',
     ficheAlt:
-      'Fiche du Four Seasons Hotel George V, Paris dans Stays : départ le 10 décembre avant 12:00, adresse, référence de réservation, plateforme, montant réglé, bouton « Fiche Plans », plan et programme Four Seasons.',
-    statsTitle: 'Vos nuits, comptées.',
-    statsText:
-      'L’onglet Stats additionne vos nuits, pays, villes et hôtels, année par année, et montre vos nuits mois par mois.',
-    statsAlt:
-      'Onglet Stats de Stays : 34 nuits, 9 pays, 10 villes, 10 hôtels sur 2 années, les drapeaux des pays visités et un graphique des nuits par mois.',
-    passportTitle: 'Un passeport de voyage.',
-    passportText:
-      'Vos chiffres sur une couverture illustrée, avec la carte de vos séjours et des pages de tampons. À partager en image, ou à garder pour vous.',
-    passportAlt:
-      'Couverture du Passeport dans Stays : carte du monde, drapeaux des pays visités, 34 nuits, 9 pays, 10 villes et 10 hôtels.',
-    friendsTitle: 'Vos séjours, entre amis.',
+      'La fiche d’un séjour sur iPhone : départ, adresse 31 Avenue George V, 75008 Paris, référence FS2603917 avec le bouton Copier, montant réglé et bouton Fiche Plans.',
+    friendsTitle: 'Fini le « c’est quoi, déjà, le nom de l’hôtel ? »',
     friendsText:
       'Échangez un code à 6 chiffres. Une fois la demande acceptée, chacun voit les séjours de l’autre : hôtel, ville, dates. Prix, photos, notes et références restent privés.',
     friendsNote: 'Facultatif. Demande iOS 26 et iCloud. Retrait, blocage et signalement à tout moment.',
     friendsAlt:
-      'Onglet Amis de Stays : les séjours de Camille, en cours au Mystique de Santorin, à venir au Ritz-Carlton de Kyoto et au Park Hyatt Milano.',
-    addTitle: 'Ajout rapide.',
-    addText:
-      'Cherchez l’hôtel dans Plans : Stays remplit la ville, le pays, la marque et le programme de fidélité. Un historique dans un tableur ? Importez-le depuis un fichier CSV.',
+      'L’onglet Amis sur iPhone : les séjours de Camille, en cours au Mystique de Santorin, à venir au Ritz-Carlton de Kyoto et au Park Hyatt Milano.',
     localTitle: '100 % local, même hors ligne.',
+    localFacts: ['Aucun compte', 'Aucun serveur', 'Aucune publicité'],
     localText:
-      'Vos séjours sont enregistrés sur votre iPhone et s’ouvrent sans connexion. Pas de compte, pas de serveur, pas de publicité, aucune donnée revendue. Seule la fonction Amis passe par votre iCloud.',
+      'Vos séjours sont enregistrés sur votre iPhone et s’ouvrent sans connexion. Aucune donnée n’est revendue. Seule la fonction Amis passe par votre iCloud.',
     localLink: 'Politique de confidentialité',
-    whyTitle: 'Pourquoi pas un tableur ?',
-    whyText: 'Un tableur garde des lignes. Stays garde vos séjours et vous les rend le jour où vous en avez besoin.',
-    compareCaption: 'Comparaison entre un tableur ou des notes et Stays',
-    compareTopic: 'Sujet',
-    compareSheet: 'Tableur ou notes',
-    comparison: [
-      {
-        topic: 'Ajouter un séjour',
-        sheet: 'Remplir chaque colonne à la main.',
-        stays: 'Chercher l’hôtel : ville, pays, marque et programme se remplissent.',
-      },
-      {
-        topic: 'Le jour J',
-        sheet: 'Retrouver la bonne ligne, puis le mail.',
-        stays: 'La fiche : adresse, plan, heures, référence.',
-      },
-      {
-        topic: 'Vos voyages',
-        sheet: 'Des lignes et des totaux.',
-        stays: 'Nuits, pays et villes, année par année, et un passeport.',
-      },
-      {
-        topic: 'Entre amis',
-        sheet: 'Transférer un mail ou une capture.',
-        stays: 'Les séjours de vos amis, dans l’app.',
-      },
-      {
-        topic: 'Vos données',
-        sheet: 'Là où vous les avez rangées.',
-        stays: 'Sur votre iPhone, exportables en CSV.',
-      },
+    passportTitle: 'Vos voyages méritent un passeport.',
+    passportStrong: 'Tout est compté, rien à calculer.',
+    passportText:
+      'Vos chiffres sur une couverture illustrée, avec la carte de vos séjours et des pages de tampons. À partager en image, ou à garder pour vous.',
+    passportAlt:
+      'Couverture du Passeport dans Stays : carte du monde, drapeaux des pays visités, 34 nuits, 9 pays, 10 villes et 10 hôtels.',
+    stampsAlt:
+      'Page de tampons du Passeport : France, Islande, Portugal, Thaïlande, Pays-Bas et Viêt Nam, avec leurs dates.',
+    figures: [
+      { value: '34', label: 'nuits' },
+      { value: '9', label: 'pays' },
+      { value: '10', label: 'villes' },
+      { value: '10', label: 'hôtels' },
     ],
+    figuresNote: 'Chiffres des séjours d’exemple.',
+    statsTitle: 'Combien de nuits cette année ?',
+    statsText:
+      'L’onglet Stats additionne vos nuits, pays, villes et hôtels, année par année, et montre vos nuits mois par mois.',
+    statsAlt:
+      'L’onglet Stats sur iPhone : 34 nuits, 9 pays, 10 villes, 10 hôtels sur 2 années, les drapeaux des pays visités et un graphique des nuits par mois.',
     faqTitle: 'Questions fréquentes',
-    faqLeadBefore: 'D’autres réponses et l’adresse de l’assistance sur la ',
+    faqLead: 'Un tableur garde des lignes. Stays vous rend vos séjours le jour où vous en avez besoin.',
+    faqLeadBefore: 'D’autres réponses sur la ',
     faqLeadLink: 'page d’assistance',
-    endTitle: 'Ajoutez votre prochain séjour.',
+    endTitle: 'Bon séjour.',
     endText: 'Un achat unique sur l’App Store, sans abonnement ni publicité.',
   },
   en: {
@@ -123,79 +124,78 @@ const copy = {
     description:
       'Stays keeps your hotel stays on your iPhone: dates, address, booking reference, loyalty program, nights and countries visited. No account, no ads, available offline.',
     requirements: 'iOS 18.6 or later',
-    heroTitle: ['Every hotel,', 'every night,', 'in one place.'],
-    heroLead:
-      'Track your hotel stays on iPhone. Dates, address, booking reference and loyalty program stay on your iPhone and open without a connection.',
+    heroTitle: ['Every hotel,', 'every night.'],
+    heroLead: 'Your hotel stays on your iPhone, even offline.',
     heroAlt:
       'Stays on iPhone: the Stays tab, with Four Seasons Hotel George V, Paris as the next stay in 7 days, followed by the December 2026 stays.',
-    sample: 'Screenshots taken with sample stays.',
-    featuresTitle: 'What Stays does',
-    featuresLead: 'A native iPhone app, in English and French. No subscription, no ads.',
-    ficheTitle: 'The stay page.',
+    cardsLabel: 'Examples of what Stays keeps at hand',
+    cards: [
+      { title: 'Check-in Monday from 3:00 PM', text: 'Four Seasons George V, Paris' },
+      { title: 'Free cancellation', text: 'A reminder before it ends' },
+      { title: 'Reference FS2603917', text: 'Ready to copy at the desk' },
+      { title: 'Camille is in Santorini', text: 'Current stay · 5 nights' },
+    ],
+    sample: ['Screenshots', ' and cards', ' show sample stays.'],
+    barLabel: 'The three moments of a stay',
+    beforeId: 'before',
+    dayId: 'arrival-day',
+    afterId: 'after',
+    before: 'Before',
+    day: 'Arrival day',
+    after: 'After',
+    beforeTitle: 'Before you leave, it’s all in one place.',
+    beforeLead: 'You add each stay yourself, wherever you booked it.',
+    addTitle: 'Search for the hotel. The rest fills in.',
+    addText:
+      'Stays finds it in Apple Maps and fills in the city, country, brand and loyalty program when it recognizes them. Independent hotels can be added too, by hand if needed.',
+    addFields: ['City', 'Country', 'Brand', 'Loyalty program'],
+    csv: 'Keeping a spreadsheet? Import it from a CSV file.',
+    remindTitle: 'Three reminders, if you want them.',
+    reminders: ['Free cancellation ending', 'Arrival day', 'Departure day'],
+    remindNote: 'Sent only with your permission.',
+    dayTitle: 'At the front desk, it’s all there.',
+    dayLead: 'No email to dig up: the stay page opens on your iPhone, even offline.',
+    ficheTitle: 'The reference, one tap away.',
     ficheText:
       'Check-in and check-out, address, map, booking reference, amount paid. “Place Card” opens the hotel in Apple Maps to call or get directions.',
-    ficheNote: 'With your permission, a reminder before free cancellation ends, on arrival day and on departure day.',
     ficheAlt:
-      'Four Seasons Hotel George V, Paris stay page in Stays: check-out on December 10 by 12:00 PM, address, booking reference, platform, amount paid, Place Card button, map and Four Seasons program.',
-    statsTitle: 'Your nights, counted.',
-    statsText:
-      'The Stats tab adds up your nights, countries, cities and hotels, year by year, and shows your nights month by month.',
-    statsAlt:
-      'Stats tab in Stays: 34 nights, 9 countries, 10 cities, 10 hotels over 2 years, flags of the countries visited and a chart of nights per month.',
-    passportTitle: 'A travel passport.',
-    passportText:
-      'Your figures on an illustrated cover, with a map of your stays and pages of stamps. Share it as an image, or keep it to yourself.',
-    passportAlt:
-      'Passport cover in Stays: world map, flags of the countries visited, 34 nights, 9 countries, 10 cities and 10 hotels.',
-    friendsTitle: 'Your stays, with friends.',
+      'A stay page on iPhone: departure, address 31 Avenue George V, 75008 Paris, reference FS2603917 with the Copy button, amount paid and the Place Card button.',
+    friendsTitle: 'No more “what was the hotel called again?”',
     friendsText:
       'Swap a 6-digit code. Once the request is accepted, you each see the other’s stays: hotel, city, dates. Prices, photos, notes and references stay private.',
     friendsNote: 'Optional. Requires iOS 26 and iCloud. Remove, block or report someone at any time.',
     friendsAlt:
-      'Friends tab in Stays: Camille’s stays, currently at Mystique in Santorini, then The Ritz-Carlton, Kyoto and Park Hyatt Milano.',
-    addTitle: 'Quick to add.',
-    addText:
-      'Search for the hotel in Apple Maps: Stays fills in the city, country, brand and loyalty program. Keeping a spreadsheet? Import it from a CSV file.',
+      'The Friends tab on iPhone: Camille’s stays, currently at Mystique in Santorini, then The Ritz-Carlton, Kyoto and Park Hyatt Milano.',
     localTitle: '100% local, even offline.',
+    localFacts: ['No account', 'No server', 'No ads'],
     localText:
-      'Your stays are stored on your iPhone and open without a connection. No account, no server, no ads, no data sold. Only the Friends feature goes through your iCloud.',
+      'Your stays are stored on your iPhone and open without a connection. No data is sold. Only the Friends feature goes through your iCloud.',
     localLink: 'Privacy Policy',
-    whyTitle: 'Why not a spreadsheet?',
-    whyText: 'A spreadsheet keeps rows. Stays keeps your stays and hands them back the day you need them.',
-    compareCaption: 'Comparison between a spreadsheet or notes and Stays',
-    compareTopic: 'Topic',
-    compareSheet: 'Spreadsheet or notes',
-    comparison: [
-      {
-        topic: 'Adding a stay',
-        sheet: 'Fill in every column by hand.',
-        stays: 'Search for the hotel: city, country, brand and program fill in.',
-      },
-      {
-        topic: 'Arrival day',
-        sheet: 'Find the right row, then the email.',
-        stays: 'The stay page: address, map, times, reference.',
-      },
-      {
-        topic: 'Your travels',
-        sheet: 'Rows and totals.',
-        stays: 'Nights, countries and cities, year by year, and a passport.',
-      },
-      {
-        topic: 'With friends',
-        sheet: 'Forward an email or a screenshot.',
-        stays: 'Your friends’ stays, in the app.',
-      },
-      {
-        topic: 'Your data',
-        sheet: 'Wherever you filed it.',
-        stays: 'On your iPhone, exportable as CSV.',
-      },
+    passportTitle: 'Your travels deserve a passport.',
+    passportStrong: 'All counted, nothing to add up.',
+    passportText:
+      'Your figures on an illustrated cover, with a map of your stays and pages of stamps. Share it as an image, or keep it to yourself.',
+    passportAlt:
+      'Passport cover in Stays: world map, flags of the countries visited, 34 nights, 9 countries, 10 cities and 10 hotels.',
+    stampsAlt:
+      'Passport stamp page: France, Iceland, Portugal, Thailand, the Netherlands and Vietnam, with their dates.',
+    figures: [
+      { value: '34', label: 'nights' },
+      { value: '9', label: 'countries' },
+      { value: '10', label: 'cities' },
+      { value: '10', label: 'hotels' },
     ],
+    figuresNote: 'Figures from the sample stays.',
+    statsTitle: 'How many nights this year?',
+    statsText:
+      'The Stats tab adds up your nights, countries, cities and hotels, year by year, and shows your nights month by month.',
+    statsAlt:
+      'The Stats tab on iPhone: 34 nights, 9 countries, 10 cities, 10 hotels over 2 years, flags of the countries visited and a chart of nights per month.',
     faqTitle: 'Frequently asked questions',
-    faqLeadBefore: 'More answers and the support address on the ',
+    faqLead: 'A spreadsheet keeps rows. Stays hands your stays back the day you need them.',
+    faqLeadBefore: 'More answers on the ',
     faqLeadLink: 'support page',
-    endTitle: 'Add your next stay.',
+    endTitle: 'Have a good stay.',
     endText: 'A one-time purchase on the App Store, with no subscription and no ads.',
   },
 }[lang];
@@ -247,212 +247,283 @@ const structuredData = [
   },
 ];
 
-// Tuiles avec capture : texte et capture côte à côte dès 640 px ; les tuiles de demi-largeur
-// repassent le texte au-dessus de la capture dès 1 024 px, pour garder une ligne confortable.
-const tileWithShot = 'tile reveal flex flex-col gap-8 p-6 sm:flex-row sm:items-center sm:p-8';
-const tileStacked = 'lg:flex-col lg:items-stretch';
-const tileShot = 'mx-auto w-[200px] shrink-0 sm:mx-0';
-const tileShotStacked = 'lg:mx-auto';
-const tileShotSizes = '200px';
-const tileText = 'flex-1';
+// Icônes des cartes du hero (trait de 1,75, grille de 24) et couleur de pastille, tirée de l'icône de l'app.
+const cardStyles = [
+  { chip: 'bg-key', paths: ['M5 7.5h14v12H5z', 'M5 11h14', 'M8.5 5v4', 'M15.5 5v4'] },
+  { chip: 'bg-terracotta', paths: ['M7 17v-6a5 5 0 0 1 10 0v6l1.5 1.5h-13z', 'M10.5 20.5h3'] },
+  { chip: 'bg-brass-deep', paths: ['M9.5 5 8 19', 'M16 5l-1.5 14', 'M5.5 9.5h14', 'M4.5 14.5h14'] },
+  { chip: 'bg-key-light', paths: ['M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', 'M5.5 19.5a6.5 6.5 0 0 1 13 0'] },
+];
+
+// Largeurs affichées des téléphones coupés par le bas d’une tuile.
+const ficheSizes = '(min-width: 26rem) 368px, calc(100vw - 4.5rem)';
+const friendsSizes = '(min-width: 24rem) 320px, calc(100vw - 5.5rem)';
 ---
 
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
 
-  <!-- Hero : la promesse, le téléchargement et l'app -->
-  <section aria-labelledby="titre" class="pt-12 pb-20 sm:pt-16 lg:pt-24 lg:pb-28">
-    <div class="page-shell flex flex-col items-center text-center">
-      <h1 id="titre" class="max-w-[15em] text-display text-ink text-balance">
-        {
-          copy.heroTitle.map((part, index) => (
-            <>
-              {index > 0 && ' '}
-              <span class="whitespace-nowrap">{part}</span>
-            </>
-          ))
-        }
-      </h1>
-      <p class="mt-5 max-w-[32rem] text-lead text-ink-soft text-balance">{copy.heroLead}</p>
-      <Availability class="mt-8" />
-      <figure class="mt-12 w-[260px] sm:mt-16 sm:w-[300px] lg:w-[340px]">
-        <AppScreenshot
-          light={sejours.light}
-          dark={sejours.dark}
-          alt={copy.heroAlt}
-          class="w-full"
-          sizes="(max-width: 640px) 260px, (max-width: 1024px) 300px, 340px"
-          priority
-        />
-        <figcaption class="mt-6 text-small text-ink-soft">{copy.sample}</figcaption>
-      </figure>
-    </div>
-  </section>
+  <!-- L'histoire en trois temps : la barre du bas suit le chapitre à l'écran (CSS seul). -->
+  <div class="story">
+    <section aria-labelledby="titre" class="pt-3 sm:pt-8">
+      <div class="page-shell flex flex-col items-center text-center">
+        <h1 id="titre" class="text-display text-ink">
+          {
+            copy.heroTitle.map((part, index) => (
+              <>
+                {index > 0 && ' '}
+                <span class="block whitespace-nowrap">{part}</span>
+              </>
+            ))
+          }
+        </h1>
+        <p class="mt-4 max-w-[34rem] text-lead text-ink-soft text-balance sm:mt-5">{copy.heroLead}</p>
+        <Availability class="mt-5 sm:mt-7" />
 
-  <!-- Fonctions : grille de tuiles (bento) -->
-  <section id="fonctions" aria-labelledby="fonctions-titre" class="border-t border-rule py-20 lg:py-28">
-    <div class="page-shell">
-      <div class="measure">
-        <h2 id="fonctions-titre" class="text-title text-ink text-balance">{copy.featuresTitle}</h2>
-        <p class="mt-5 text-ink-soft text-pretty">{copy.featuresLead}</p>
-      </div>
-
-      <div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-        <!-- Fiche du séjour -->
-        <article class:list={[tileWithShot, 'lg:col-span-7']} aria-labelledby="tuile-fiche">
-          <div class={tileText}>
-            <h3 id="tuile-fiche" class="text-heading text-ink">{copy.ficheTitle}</h3>
-            <p class="mt-3 text-ink-soft text-pretty">{copy.ficheText}</p>
-            <p class="mt-3 text-small text-ink-soft text-pretty">{copy.ficheNote}</p>
-          </div>
+        <div class="scene">
           <AppScreenshot
-            light={fiche.light}
-            dark={fiche.dark}
-            alt={copy.ficheAlt}
-            class={tileShot}
-            sizes={tileShotSizes}
+            light={sejours.light}
+            dark={sejours.dark}
+            alt={copy.heroAlt}
+            class="scene-phone"
+            sizes="(min-width: 48rem) 336px, min(78vw, 304px)"
+            priority
           />
-        </article>
-
-        <!-- Stats -->
-        <article class:list={[tileWithShot, tileStacked, 'lg:col-span-5']} aria-labelledby="tuile-stats">
-          <div class={tileText}>
-            <h3 id="tuile-stats" class="text-heading text-ink">{copy.statsTitle}</h3>
-            <p class="mt-3 text-ink-soft text-pretty">{copy.statsText}</p>
-          </div>
-          <AppScreenshot
-            light={stats.light}
-            dark={stats.dark}
-            alt={copy.statsAlt}
-            class:list={[tileShot, tileShotStacked]}
-            sizes={tileShotSizes}
-          />
-        </article>
-
-        <!-- Passeport -->
-        <article class:list={[tileWithShot, tileStacked, 'lg:col-span-6']} aria-labelledby="tuile-passeport">
-          <div class={tileText}>
-            <h3 id="tuile-passeport" class="text-heading text-ink">{copy.passportTitle}</h3>
-            <p class="mt-3 text-ink-soft text-pretty">{copy.passportText}</p>
-          </div>
-          <AppScreenshot
-            light={passeport.light}
-            dark={passeport.dark}
-            alt={copy.passportAlt}
-            class:list={[tileShot, tileShotStacked]}
-            sizes={tileShotSizes}
-          />
-        </article>
-
-        <!-- Amis -->
-        <article class:list={[tileWithShot, tileStacked, 'lg:col-span-6']} aria-labelledby="tuile-amis">
-          <div class={tileText}>
-            <h3 id="tuile-amis" class="text-heading text-ink">{copy.friendsTitle}</h3>
-            <p class="mt-3 text-ink-soft text-pretty">{copy.friendsText}</p>
-            <p class="mt-3 text-small text-ink-soft text-pretty">{copy.friendsNote}</p>
-          </div>
-          <AppScreenshot
-            light={amis.light}
-            dark={amis.dark}
-            alt={copy.friendsAlt}
-            class:list={[tileShot, tileShotStacked]}
-            sizes={tileShotSizes}
-          />
-        </article>
-
-        <!-- Ajout rapide -->
-        <article class="tile reveal p-6 sm:p-8 lg:col-span-6" aria-labelledby="tuile-ajout">
-          <svg class="h-7 w-7 text-accent" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" stroke-width="1.75"></circle>
-            <path d="M15.25 15.25 20 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
-          </svg>
-          <h3 id="tuile-ajout" class="mt-5 text-heading text-ink">{copy.addTitle}</h3>
-          <p class="mt-3 text-ink-soft text-pretty">{copy.addText}</p>
-        </article>
-
-        <!-- 100 % local -->
-        <article class="tile reveal p-6 sm:p-8 lg:col-span-6" aria-labelledby="tuile-local">
-          <svg class="h-7 w-7 text-accent" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="5" y="10.5" width="14" height="9.75" rx="2.25" stroke="currentColor" stroke-width="1.75"></rect>
-            <path d="M8.25 10.5V7.75a3.75 3.75 0 0 1 7.5 0v2.75" stroke="currentColor" stroke-width="1.75"></path>
-          </svg>
-          <h3 id="tuile-local" class="mt-5 text-heading text-ink">{copy.localTitle}</h3>
-          <p class="mt-3 text-ink-soft text-pretty">
-            {copy.localText}{' '}
-            <a href={localizePath('/privacy/', lang)} class="text-link">{copy.localLink}</a>.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Différenciation : pourquoi pas un tableur -->
-  <section id="pourquoi" aria-labelledby="pourquoi-titre" class="border-t border-rule py-20 lg:py-28">
-    <div class="page-shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-20">
-      <div class="lg:col-span-4">
-        <h2 id="pourquoi-titre" class="text-title text-ink text-balance">{copy.whyTitle}</h2>
-        <p class="mt-5 text-ink-soft text-pretty">{copy.whyText}</p>
-      </div>
-      <div class="lg:col-span-8">
-        <table class="compare w-full text-left">
-          <caption class="sr-only">{copy.compareCaption}</caption>
-          <thead>
-            <tr class="border-b border-rule text-small text-ink-soft">
-              <th scope="col" class="pb-3 font-normal"><span class="sr-only">{copy.compareTopic}</span></th>
-              <th scope="col" class="pb-3 font-normal">{copy.compareSheet}</th>
-              <th scope="col" class="pb-3 font-semibold text-ink">Stays</th>
-            </tr>
-          </thead>
-          <tbody>
+          <ul class="contents" aria-label={copy.cardsLabel}>
             {
-              copy.comparison.map((row) => (
-                <tr class="border-b border-rule">
-                  <th scope="row" class="py-4 pr-6 align-top font-semibold text-ink">
-                    {row.topic}
-                  </th>
-                  <td data-label={copy.compareSheet} class="py-4 pr-6 align-top text-ink-soft">
-                    {row.sheet}
-                  </td>
-                  <td data-label="Stays" class="py-4 align-top text-ink">
-                    {row.stays}
-                  </td>
-                </tr>
+              copy.cards.map((card, index) => (
+                <li class:list={['float-card', `float-card-${index + 1}`]}>
+                  <span class:list={['float-chip', cardStyles[index].chip]} aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      {cardStyles[index].paths.map((d) => (
+                        <path d={d} />
+                      ))}
+                    </svg>
+                  </span>
+                  <span>
+                    <strong class="block font-semibold text-ink">{card.title}</strong>
+                    <span class="block text-ink-soft">{card.text}</span>
+                  </span>
+                </li>
               ))
             }
-          </tbody>
-        </table>
+          </ul>
+        </div>
+      </div>
+      <p class="page-shell pt-3 text-center text-small text-ink-soft">
+        {copy.sample[0]}<span class="max-lg:hidden">{copy.sample[1]}</span>{copy.sample[2]}
+      </p>
+    </section>
+
+    <div class="chapters">
+      <!-- Avant -->
+      <section id={copy.beforeId} aria-labelledby="avant-titre" class="chapter chapter-1">
+        <div class="page-shell">
+          <div class="chapter-head">
+            <h2 id="avant-titre" class="text-title text-ink text-balance">{copy.beforeTitle}</h2>
+            <p class="mt-5 text-lead text-ink-soft text-pretty">{copy.beforeLead}</p>
+          </div>
+
+          <div class="tiles">
+            <article
+              class="tile world-terracotta flex flex-col p-7 sm:p-10 lg:col-span-7"
+              aria-labelledby="tuile-ajout"
+            >
+              <h3 id="tuile-ajout" class="max-w-[14em] text-heading text-balance">{copy.addTitle}</h3>
+              <p class="mt-4 max-w-[32rem] text-world-soft text-pretty">{copy.addText}</p>
+              <ul class="mt-8 flex flex-wrap gap-2.5">
+                {copy.addFields.map((field) => <li class="field-pill">{field}</li>)}
+              </ul>
+              <p class="mt-auto pt-10 text-small text-world-soft">{copy.csv}</p>
+            </article>
+
+            <article class="tile world-cream flex flex-col p-7 sm:p-10 lg:col-span-5" aria-labelledby="tuile-rappels">
+              <h3 id="tuile-rappels" class="text-heading text-balance">{copy.remindTitle}</h3>
+              <ul class="mt-8 flex flex-col gap-3">
+                {
+                  copy.reminders.map((reminder) => (
+                    <li class="reminder">
+                      <svg
+                        class="h-5 w-5 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        {cardStyles[1].paths.map((d) => (
+                          <path d={d} />
+                        ))}
+                      </svg>
+                      {reminder}
+                    </li>
+                  ))
+                }
+              </ul>
+              <p class="mt-auto pt-8 text-small text-world-soft">{copy.remindNote}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Le jour J -->
+      <section id={copy.dayId} aria-labelledby="jour-titre" class="chapter chapter-2">
+        <div class="page-shell">
+          <div class="chapter-head">
+            <h2 id="jour-titre" class="text-title text-ink text-balance">{copy.dayTitle}</h2>
+            <p class="mt-5 text-lead text-ink-soft text-pretty">{copy.dayLead}</p>
+          </div>
+
+          <div class="tiles">
+            <article
+              class="tile grid gap-10 overflow-hidden lg:col-span-12 lg:grid-cols-2"
+              aria-labelledby="tuile-fiche"
+            >
+              <div class="self-center px-7 pt-7 sm:px-10 sm:pt-10 lg:py-14 lg:pr-0 lg:pl-14">
+                <h3 id="tuile-fiche" class="text-heading text-ink text-balance">{copy.ficheTitle}</h3>
+                <p class="mt-4 max-w-[28rem] text-ink-soft text-pretty">{copy.ficheText}</p>
+              </div>
+              <div class="self-end px-7 sm:px-10 lg:pt-14">
+                <div class="peek peek-fiche">
+                  <AppScreenshot light={fiche.light} dark={fiche.dark} alt={copy.ficheAlt} sizes={ficheSizes} />
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="tile world-key flex flex-col overflow-hidden px-7 pt-7 sm:px-10 sm:pt-10 lg:col-span-7"
+              aria-labelledby="tuile-amis"
+            >
+              <h3 id="tuile-amis" class="max-w-[16em] text-heading text-balance">{copy.friendsTitle}</h3>
+              <p class="mt-4 max-w-[32rem] text-world-soft text-pretty">{copy.friendsText}</p>
+              <p class="mt-3 mb-10 max-w-[32rem] text-small text-world-soft text-pretty">{copy.friendsNote}</p>
+              <div class="peek peek-friends mt-auto">
+                <AppScreenshot light={amis.light} dark={amis.dark} alt={copy.friendsAlt} sizes={friendsSizes} />
+              </div>
+            </article>
+
+            <article class="tile flex flex-col p-7 sm:p-10 lg:col-span-5" aria-labelledby="tuile-local">
+              <h3 id="tuile-local" class="text-heading text-ink text-balance">{copy.localTitle}</h3>
+              <ul class="my-10 flex flex-col gap-1 text-fact text-ink lg:my-auto">
+                {copy.localFacts.map((fact) => <li>{fact}</li>)}
+              </ul>
+              <p class="text-ink-soft text-pretty">
+                {copy.localText}{' '}
+                <a href={localizePath('/privacy/', lang)} class="text-link">{copy.localLink}</a>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Après : le chapitre de nuit -->
+      <section id={copy.afterId} aria-labelledby="apres-titre" class="chapter chapter-3 night">
+        <div class="page-shell grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 id="apres-titre" class="text-title text-balance">{copy.passportTitle}</h2>
+            <p class="mt-6 max-w-[30rem] text-lead text-world-soft text-pretty">
+              <strong class="font-semibold text-white">{copy.passportStrong}</strong>{' '}
+              {copy.passportText}
+            </p>
+            <dl class="mt-9 grid grid-cols-4 gap-x-3 gap-y-8 sm:mt-12 sm:gap-x-6 lg:grid-cols-2">
+              {
+                copy.figures.map((figure) => (
+                  <div class="flex flex-col-reverse">
+                    <dt class="text-small text-brass">{figure.label}</dt>
+                    <dd class="text-title sm:text-figure">{figure.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="mt-6 text-small text-world-soft">{copy.figuresNote}</p>
+          </div>
+
+          <div class="passport">
+            <AppScreenshot
+              light={passeport.light}
+              dark={passeport.dark}
+              alt={copy.passportAlt}
+              class="passport-phone"
+              sizes="(min-width: 40rem) 290px, 52vw"
+            />
+            <AppScreenshot
+              light={tampons}
+              dark={tampons}
+              alt={copy.stampsAlt}
+              class="passport-stamps"
+              sizes="(min-width: 40rem) 270px, 48vw"
+            />
+          </div>
+        </div>
+
+        <div class="page-shell mt-24 grid items-center gap-10 lg:mt-40 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h3 class="text-title text-balance">{copy.statsTitle}</h3>
+            <p class="mt-5 max-w-[28rem] text-lead text-world-soft text-pretty">{copy.statsText}</p>
+          </div>
+          <AppScreenshot
+            light={statsShot.dark}
+            dark={statsShot.dark}
+            alt={copy.statsAlt}
+            class="mx-auto w-full max-w-[20rem]"
+            sizes="(min-width: 24rem) 320px, calc(100vw - 4rem)"
+          />
+        </div>
+      </section>
+
+      <div class="chapter-bar">
+        <nav aria-label={copy.barLabel}>
+          <ul>
+            <li><a class="chapter-link chapter-link-1" href={`#${copy.beforeId}`}>{copy.before}</a></li>
+            <li><a class="chapter-link chapter-link-2" href={`#${copy.dayId}`}>{copy.day}</a></li>
+            <li><a class="chapter-link chapter-link-3" href={`#${copy.afterId}`}>{copy.after}</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- FAQ courte -->
-  <section id="faq" aria-labelledby="faq-titre" class="border-t border-rule py-20 lg:py-28">
-    <div class="page-shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-20">
-      <div class="lg:col-span-4">
+  <section id="faq" aria-labelledby="faq-titre" class="py-24 lg:py-36">
+    <div class="page-shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
         <h2 id="faq-titre" class="text-title text-ink text-balance">{copy.faqTitle}</h2>
-        <p class="mt-5 text-ink-soft text-pretty">
+        <p class="mt-5 max-w-[26rem] text-ink-soft text-pretty">{copy.faqLead}</p>
+        <p class="mt-3 text-ink-soft">
           {copy.faqLeadBefore}<a href={localizePath('/support/', lang)} class="text-link">{copy.faqLeadLink}</a>.
         </p>
       </div>
-      <Faq items={homeFaq[lang]} class="lg:col-span-8" />
+      <Faq items={homeFaq[lang]} class="lg:col-span-7" />
     </div>
   </section>
 
-  <!-- Fin : rappel du téléchargement -->
-  <section aria-labelledby="fin-titre" class="border-t border-rule py-20 lg:py-32">
-    <div class="page-shell reveal flex flex-col items-center text-center">
-      <Image
-        src={stayIcon}
-        alt=""
-        width={72}
-        height={72}
-        densities={[1, 2, 3]}
-        format="webp"
-        class="app-icon h-18 w-18 shadow-shot"
-      />
-      <h2 id="fin-titre" class="mt-6 text-title text-ink text-balance">{copy.endTitle}</h2>
-      <p class="mt-4 max-w-[30rem] text-ink-soft text-pretty">{copy.endText}</p>
-      <Availability class="mt-8" />
+  <!-- Fin -->
+  <section aria-labelledby="fin-titre" class="bg-canvas-alt py-24 lg:py-36">
+    <div class="page-shell flex flex-col items-center text-center">
+      <div class="cards-shadow w-36 sm:w-[200px]">
+        <Image
+          src={stayCards}
+          alt=""
+          width={200}
+          height={229}
+          widths={[144, 200, 288, 400, 600]}
+          sizes="(min-width: 40rem) 200px, 144px"
+          format="webp"
+          class="h-auto w-full"
+        />
+      </div>
+      <h2 id="fin-titre" class="mt-10 text-display text-ink text-balance">{copy.endTitle}</h2>
+      <p class="mt-5 max-w-[30rem] text-lead text-ink-soft text-balance">{copy.endText}</p>
+      <Availability class="mt-9" />
     </div>
   </section>
 </Layout>

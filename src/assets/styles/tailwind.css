@@ -5,23 +5,36 @@
 
 /* ---------------------------------------------------------------------------
    Système Stays : page claire ou sombre selon le système, police système Apple,
-   un seul accent, tuiles en grille (bento) et effet verre sur l'en-tête.
+   couleurs tirées de l'icône (vert clé, laiton, terracotta, crème), tuiles en
+   grille et en-tête en pilule de verre.
    Le mode sombre suit le réglage du système (prefers-color-scheme), en CSS seul :
    aucun bouton, aucun script, rien d'enregistré dans le navigateur.
    --------------------------------------------------------------------------- */
 
 @theme {
-  /* Couleurs (contrastes sur #ffffff : ink 14,1:1, ink-soft 5,4:1, accent 5,6:1). */
+  /* Couleurs (contrastes sur #ffffff : ink 19,6:1, ink-soft 7,4:1, accent 8,3:1). */
   --color-canvas: #ffffff;
-  --color-canvas-alt: #f9f9fb;
-  --color-tile: #f4f4f6;
-  --color-ink: #2b2b30;
-  --color-ink-soft: #6a6a73;
-  --color-accent: #0066cc;
-  --color-accent-strong: #0052a3;
-  --color-accent-tint: #e6f0fa;
+  --color-canvas-alt: #f6f5f1;
+  --color-tile: #f4f3ee;
+  --color-card: #ffffff;
+  --color-ink: #0b0d0c;
+  --color-ink-soft: #52564f;
+  --color-accent: #0d5a36;
+  --color-accent-strong: #083d24;
+  --color-accent-tint: #d9ebe0;
   --color-on-accent: #ffffff;
-  --color-rule: #e3e3e8;
+  --color-rule: #e6e4dd;
+
+  /* Les trois cartes de l'icône, identiques dans les deux modes. Le vert vif sert au chapitre en cours et
+     aux libellés du Passeport ; le bouton Télécharger prend la couleur d.accent. */
+  --color-key: #093a22;
+  --color-key-light: #2b6b4b;
+  --color-night: #03130c;
+  --color-brass: #6fd49a;
+  --color-brass-strong: #5cc489;
+  --color-brass-deep: #8a6d33;
+  --color-on-brass: #04210f;
+  --color-terracotta: #94492f;
 
   /* Police système Apple ; les autres systèmes retombent sur leur sans-serif. */
   --font-sans:
@@ -29,22 +42,32 @@
     sans-serif;
 
   /* Échelle typographique unique, partagée par toutes les pages. */
-  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
-  --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.022em;
-  --text-display--font-weight: 600;
+  --text-display: clamp(2.5rem, 0.9rem + 8vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
 
-  --text-title: clamp(1.875rem, 1.6rem + 1.1vw, 2.25rem);
-  --text-title--line-height: 1.15;
-  --text-title--letter-spacing: -0.018em;
-  --text-title--font-weight: 600;
+  --text-title: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 700;
 
-  --text-heading: 1.375rem;
-  --text-heading--line-height: 1.3;
-  --text-heading--letter-spacing: -0.01em;
-  --text-heading--font-weight: 600;
+  --text-heading: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.018em;
+  --text-heading--font-weight: 700;
 
-  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-fact: clamp(1.875rem, 1.4rem + 1.8vw, 2.5rem);
+  --text-fact--line-height: 1.15;
+  --text-fact--letter-spacing: -0.022em;
+  --text-fact--font-weight: 700;
+
+  --text-figure: clamp(3.25rem, 2rem + 4.5vw, 5.5rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.035em;
+  --text-figure--font-weight: 700;
+
+  --text-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
   --text-lead--line-height: 1.5;
 
   --text-body: 1.0625rem;
@@ -55,23 +78,29 @@
 
   /* Ombre de l'icône de l'app et du lien d'évitement : un filet et une ombre portée très légère. */
   --shadow-shot: 0 0 0 1px rgb(24 24 32 / 0.07), 0 2px 4px rgb(24 24 32 / 0.04), 0 28px 56px -32px rgb(24 24 32 / 0.24);
+  /* Éléments flottants (pilule d'en-tête, cartes, détails) : un filet et des ombres légères empilées. */
+  --shadow-float:
+    0 0 0 1px rgb(10 20 14 / 0.06), 0 1px 1px 0.5px rgb(10 20 14 / 0.04), 0 6px 6px -3px rgb(10 20 14 / 0.05),
+    0 12px 12px -6px rgb(10 20 14 / 0.05), 0 24px 32px -12px rgb(10 20 14 / 0.14);
 }
 
-/* Mode sombre (contrastes sur #161618 : ink 15,3:1, ink-soft 7,0:1, accent 6,6:1). */
+/* Mode sombre (contrastes sur #0e100f : ink 17:1, ink-soft 8:1, accent 10:1). */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-canvas: #161618;
-    --color-canvas-alt: #1e1e21;
-    --color-tile: #1e1e21;
-    --color-ink: #ececef;
-    --color-ink-soft: #a0a0a8;
-    --color-accent: #4c9eff;
-    --color-accent-strong: #7ab6ff;
-    --color-accent-tint: #1d3552;
-    --color-on-accent: #161618;
-    --color-rule: #2e2e33;
-    /* Sur fond sombre : un filet clair à peine visible, l'ombre portée reste discrète. */
+    --color-canvas: #0e100f;
+    --color-canvas-alt: #161917;
+    --color-tile: #191c1a;
+    --color-card: #212522;
+    --color-ink: #f1f2ee;
+    --color-ink-soft: #a9aea8;
+    --color-accent: #8fd1aa;
+    --color-accent-strong: #b5e4c7;
+    --color-accent-tint: #183626;
+    --color-on-accent: #04210f;
+    --color-rule: #2a2e2b;
     --shadow-shot: 0 0 0 1px rgb(255 255 255 / 0.1), 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 56px -32px rgb(0 0 0 / 0.7);
+    --shadow-float:
+      0 0 0 1px rgb(255 255 255 / 0.09), 0 12px 24px -12px rgb(0 0 0 / 0.6), 0 28px 48px -24px rgb(0 0 0 / 0.7);
   }
 }
 
@@ -94,7 +123,7 @@
 
 /* Effet verre de l'en-tête : fond translucide flouté ; plein si la transparence est réduite. */
 @utility glass {
-  background-color: color-mix(in srgb, var(--color-canvas) 72%, transparent);
+  background-color: color-mix(in srgb, var(--color-canvas) 86%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   @media (prefers-reduced-transparency: reduce) {
@@ -104,34 +133,15 @@
   }
 }
 
-/* Tuile de la grille de fonctions : surface pleine, filet de 1 px, grands coins. */
+/* Tuile : surface pleine aux coins de 20 px, sans filet. */
 @utility tile {
   background-color: var(--color-tile);
-  border: 1px solid color-mix(in srgb, var(--color-rule) 70%, transparent);
-  border-radius: 1.75rem;
+  border-radius: 1.25rem;
 }
 
-/* Apparition au défilement, en CSS seul : le contenu reste visible sans prise en charge
-   (Safari, Chrome récents) et l'effet est coupé si les animations sont réduites. */
-@utility reveal {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Texte secondaire sur une surface de couleur : teinté depuis la surface, jamais gris. */
+@utility text-world-soft {
+  color: var(--world-soft);
 }
 
 /* Lien dans un texte : souligné, pour ne pas dépendre de la seule couleur. */
@@ -177,7 +187,7 @@
 
 html {
   /* Les ancres ne passent pas sous l'en-tête collant. */
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5rem;
   /* Safari iOS : la taille du texte suit le réglage du navigateur, sans agrandissement automatique. */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -220,30 +230,369 @@ body {
   content: none;
 }
 
-/* Tableau « Pourquoi pas un tableur » : une ligne par sujet sur mobile, étiquettes visibles. */
-@media (width < 40rem) {
-  .compare thead {
+/* ---------------------------------------------------------------------------
+   Accueil
+   --------------------------------------------------------------------------- */
+
+/* Mondes de couleur des tuiles. Liens et focus passent au vert clair sur les fonds foncés. */
+.world-terracotta {
+  background-color: var(--color-terracotta);
+  color: #ffffff;
+  --world-soft: #fae9e2;
+  --color-accent: #c9f0d8;
+}
+.world-key {
+  background-color: var(--color-key);
+  color: #ffffff;
+  --world-soft: #c2dccd;
+  --color-accent: #b5e4c7;
+}
+.world-cream {
+  background-color: #f2ebdd;
+  color: #14100a;
+  --world-soft: #5b4f39;
+}
+@media (prefers-color-scheme: dark) {
+  .world-cream {
+    background-color: #2c2619;
+    color: #f4ecdc;
+    --world-soft: #cdbf9f;
+  }
+}
+
+.field-pill {
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 0.14);
+  padding: 0.625rem 1.125rem;
+  font-weight: 600;
+}
+
+.reminder {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-radius: 1rem;
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  padding: 1rem 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: var(--shadow-float);
+}
+
+.chapter {
+  padding-block: 6rem;
+}
+.chapter-head {
+  max-width: 40rem;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+}
+@media (width >= 64rem) {
+  .chapter {
+    padding-block: 9rem 1rem;
+  }
+  .tiles {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.75rem;
+    margin-top: 4rem;
+  }
+}
+
+/* Mockups : le cadre est dans l'image. L'ombre est une boîte aux angles du téléphone, glissée derrière :
+   un filtre « drop-shadow » sur d'aussi grandes images produit des aplats noirs avec WebKit. */
+.phone-shadow {
+  position: relative;
+  isolation: isolate;
+}
+.phone-shadow::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0.9% 1.8%;
+  border-radius: 17% / 8.2%;
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 0.14),
+    0 28px 48px -12px rgb(0 0 0 / 0.34),
+    0 8px 56px -8px rgb(0 0 0 / 0.16);
+}
+
+/* Ombre au sol sous les trois cartes de la fin. */
+.cards-shadow {
+  position: relative;
+  isolation: isolate;
+}
+.cards-shadow::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 8% -1.25rem;
+  height: 2.5rem;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.26), transparent);
+}
+
+/* Téléphone coupé par le bas d'une tuile : seul le bord inférieur tranche, l'ombre reste libre sur les côtés. */
+.peek {
+  width: 100%;
+  min-height: 0;
+  margin-inline: auto;
+  clip-path: inset(-4rem -4rem 0);
+}
+.peek-fiche {
+  max-width: 23rem;
+  aspect-ratio: 1470 / 2100;
+}
+.peek-friends {
+  max-width: 20rem;
+  aspect-ratio: 1470 / 2400;
+}
+
+/* Scène du hero. Pensée d'abord pour le téléphone : l'écran seul, grand, rien par-dessus.
+   Le pli le coupe sous la carte du prochain séjour ; son ombre reste libre en haut. */
+.scene {
+  --phone: min(78vw, 19rem);
+  position: relative;
+  width: 100%;
+  height: calc(var(--phone) * 1.34);
+  margin-top: 1.25rem;
+  clip-path: inset(-4rem 0 0);
+  overflow-x: clip;
+}
+.scene .scene-phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--phone);
+  transform: translateX(-50%);
+}
+@media (width >= 48rem) {
+  .scene {
+    --phone: 21rem;
+    height: 38rem;
+    margin-top: 1.5rem;
+  }
+}
+
+/* Les cartes n'apparaissent que sur grand écran, là où elles tiennent à côté du téléphone. */
+.float-card {
+  display: none;
+}
+@media (width >= 64rem) {
+  .float-card {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 19rem;
+    border-radius: 1.25rem;
+    background-color: var(--color-card);
+    padding: 1rem 1.25rem 1rem 1rem;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    box-shadow: var(--shadow-float);
   }
-  .compare tr {
-    display: block;
-    padding-block: 1.25rem;
+  .float-card-1 {
+    top: 10%;
+    left: 3%;
+    rotate: -2.5deg;
+    --from-x: 3rem;
   }
-  .compare :is(th, td) {
-    display: block;
-    padding: 0;
+  .float-card-2 {
+    top: 5%;
+    right: 4%;
+    rotate: 2deg;
+    --from-x: -3rem;
   }
-  .compare td::before {
-    content: attr(data-label);
+  .float-card-3 {
+    top: 31%;
+    left: 9%;
+    rotate: 1.5deg;
+    --from-x: 3rem;
+  }
+  .float-card-4 {
+    top: 27%;
+    right: 1%;
+    rotate: -1.5deg;
+    --from-x: -3rem;
+  }
+}
+.float-chip {
+  display: grid;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: #ffffff;
+}
+.float-chip svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* Le seul mouvement d'entrée : les cartes sortent de derrière le téléphone. */
+@media (prefers-reduced-motion: no-preference) {
+  .float-card {
+    animation: card-out 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .float-card-2 {
+    animation-delay: 90ms;
+  }
+  .float-card-3 {
+    animation-delay: 180ms;
+  }
+  .float-card-4 {
+    animation-delay: 270ms;
+  }
+}
+@keyframes card-out {
+  from {
+    opacity: 0;
+    translate: var(--from-x) 1rem;
+    scale: 0.94;
+  }
+}
+
+/* Chapitre de nuit : toujours vert profond, en mode clair comme en sombre. */
+.night {
+  margin-top: 5rem;
+  background: radial-gradient(70% 45% at 75% 24%, #12563a 0%, #08301e 48%, var(--color-night) 100%);
+  color: #ffffff;
+  --world-soft: #bdd3c7;
+  --color-accent: #b5e4c7;
+  padding-block: 5rem;
+  overflow: hidden;
+}
+@media (width >= 48rem) {
+  .night {
+    padding-block: 6rem 9rem;
+  }
+}
+@media (width >= 64rem) {
+  .night {
+    margin-top: 9rem;
+    padding-block: 9rem 11rem;
+  }
+}
+.text-brass {
+  color: var(--color-brass);
+}
+.passport {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.passport .passport-phone {
+  position: relative;
+  z-index: 1;
+  width: 53%;
+}
+.passport .passport-stamps {
+  width: 49%;
+  margin-top: 14%;
+  margin-left: -2%;
+}
+
+/* Barre des chapitres : dès la tablette seulement. Sur téléphone, elle s'empilerait sur la barre du navigateur. */
+.chapter-bar {
+  display: none;
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  z-index: 30;
+  height: 0;
+}
+@media (width >= 48rem) {
+  .chapter-bar {
     display: block;
-    margin-top: 0.75rem;
-    font-size: var(--text-small);
-    color: var(--color-ink-soft);
+  }
+}
+.chapter-bar nav {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+}
+.chapter-bar ul {
+  display: flex;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  background-color: #101311;
+  padding: 0.25rem;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 16px 32px -12px rgb(0 0 0 / 0.45);
+}
+.chapter-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 9999px;
+  padding-inline: 1.125rem;
+  color: #d3d8d4;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.chapter-link:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+.chapter-link:focus-visible {
+  outline-color: #b5e4c7;
+  border-radius: 9999px;
+}
+
+/* Chapitre en cours : celui qui traverse le milieu de l'écran. Sans prise en charge, la barre reste neutre. */
+@supports (animation-timeline: view()) and (timeline-scope: --a) {
+  .story {
+    timeline-scope: --chapter-1, --chapter-2, --chapter-3;
+  }
+  .chapter-1 {
+    view-timeline-name: --chapter-1;
+  }
+  .chapter-2 {
+    view-timeline-name: --chapter-2;
+  }
+  .chapter-3 {
+    view-timeline-name: --chapter-3;
+  }
+  .chapter {
+    view-timeline-inset: 50%;
+  }
+  /* La timeline se déclare dans une règle à part : réunie avec « animation » par la minification,
+     elle passerait dans le raccourci, que les navigateurs refusent. */
+  .chapter-link {
+    animation: chapter-on linear;
+  }
+  .story .chapter-link-1 {
+    animation-timeline: --chapter-1;
+  }
+  .story .chapter-link-2 {
+    animation-timeline: --chapter-2;
+  }
+  .story .chapter-link-3 {
+    animation-timeline: --chapter-3;
+  }
+}
+@keyframes chapter-on {
+  from,
+  to {
+    background-color: var(--color-brass);
+    color: var(--color-on-brass);
+  }
+}
+
+/* La barre des chapitres suit le défilement : ce n'est pas un mouvement, sa durée ne doit pas être écrasée. */
+@media (prefers-reduced-motion: reduce) {
+  .story .chapter-link {
+    animation-duration: auto !important;
   }
 }
 
@@ -262,21 +611,23 @@ body {
 /* Contraste accru : textes secondaires, filets et accent renforcés. */
 @media (prefers-contrast: more) {
   :root {
-    --color-ink: #1a1a1e;
-    --color-ink-soft: #46464e;
-    --color-accent: #004c99;
-    --color-accent-strong: #003d7a;
-    --color-rule: #8e8e96;
+    --color-ink: #000000;
+    --color-ink-soft: #33362f;
+    --color-accent: #07381f;
+    --color-accent-strong: #042415;
+    --color-rule: #8b8c84;
     --shadow-shot: 0 0 0 1px rgb(24 24 32 / 0.45);
+    --shadow-float: 0 0 0 1px rgb(24 24 32 / 0.45);
   }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root {
     --color-ink: #ffffff;
-    --color-ink-soft: #cfcfd6;
-    --color-accent: #8cc2ff;
-    --color-accent-strong: #b3d6ff;
-    --color-rule: #6e6e78;
+    --color-ink-soft: #dde0da;
+    --color-accent: #c4f0d4;
+    --color-accent-strong: #e2f8ea;
+    --color-rule: #707670;
     --shadow-shot: 0 0 0 1px rgb(255 255 255 / 0.45);
+    --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.45);
   }
 }

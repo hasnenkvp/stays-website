@@ -1,5 +1,6 @@
 ---
-// Presse, en français (/press/) et en anglais (/en/press/) : pitch, faits clés, press kit et vidéos de démo.
+// Presse, en français (/press/) et en anglais (/en/press/) : fiche technique, textes à citer, press kit, vidéos de
+// démo et contact. Les faits suivent la politique de confidentialité et la FAQ (src/pages/privacy.md, config/stays.ts).
 // L'archive est public/press/stays-press-kit.zip ; les aperçus (src/assets/images/press/) en sont des copies réduites.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,21 +24,48 @@ const copy = {
   fr: {
     title: 'Presse',
     description:
-      'Espace presse de Stays, l’app iPhone de suivi de séjours à l’hôtel : présentation, faits clés, press kit à télécharger et contact.',
-    pitch: [
-      'Stays est une app iOS native (SwiftUI et SwiftData) pour suivre ses séjours à l’hôtel.',
-      'Local-first : les séjours sont enregistrés sur l’iPhone, sans compte à créer ni abonnement.',
-      'Partage optionnel entre amis via iCloud, sans les prix ni les notes. En achat unique.',
-    ],
-    factsTitle: 'Faits clés',
+      'Espace presse de Stays, l’app iPhone de suivi de séjours à l’hôtel : fiche technique, textes à citer, press kit à télécharger et contact.',
+    factsTitle: 'Fiche technique',
     facts: {
-      platform: ['Plateforme', 'iOS natif (iPhone, iOS 18.6 ou plus récent)'],
-      model: ['Modèle', 'Achat unique'],
-      privacy: ['Confidentialité', 'Local-first, zéro tracking'],
+      platform: ['Plateforme', 'iPhone, iOS 18.6 ou plus récent. App native (SwiftUI, SwiftData).'],
+      model: ['Modèle', 'Achat unique, sans abonnement ni publicité.'],
+      privacy: [
+        'Confidentialité',
+        'Données sur l’iPhone, sans compte ni pistage. Seul le partage Amis, optionnel, passe par iCloud (CloudKit). L’éditeur n’exploite aucun serveur.',
+      ],
+      sharing: [
+        'Partage',
+        'Fonction Amis, optionnelle : séjours partagés sans les prix, les photos ni les notes. Demande iOS 26.',
+      ],
+      languages: ['Langues', 'Français, anglais.'],
       developer: 'Développeur',
-      contact: 'Contact presse',
+      store: 'App Store',
+      storeLink: 'Fiche de Stays sur l’App Store',
     },
-    kitTitle: 'Press kit',
+    quotesTitle: 'Textes prêts à citer',
+    quotes: [
+      {
+        label: 'En une phrase',
+        paragraphs: [
+          'Stays est une app iPhone qui réunit au même endroit les séjours à l’hôtel : dates, adresse, référence, programme de fidélité, nuits et pays visités.',
+        ],
+      },
+      {
+        label: 'Brève',
+        paragraphs: [
+          'Stays est une app iPhone native pour suivre ses séjours à l’hôtel. On ajoute chaque séjour soi-même, d’où qu’il ait été réservé : l’app ne lit ni les mails ni les comptes de réservation. Les données restent sur l’iPhone, sans compte à créer. Un Passeport réunit les nuits, les pays et les villes ; la fonction Amis, optionnelle, partage les séjours par iCloud, sans les prix, les photos ni les notes. Stays est un achat unique, sans abonnement ni publicité.',
+        ],
+      },
+      {
+        label: 'Présentation',
+        paragraphs: [
+          'Une réservation passe par un site, un mail, parfois l’app d’une chaîne. Stays réunit l’essentiel de chaque séjour sur l’iPhone : dates, adresse, référence de réservation, plateforme, montant réglé, programme de fidélité de l’hôtel et plan. Le jour de l’arrivée, tout se retrouve au même endroit.',
+          'Chaque séjour ajouté laisse un tampon dans le Passeport : nuits, pays, villes, records et statistiques par année. Les séjours sont ajoutés à la main, d’où qu’ils aient été réservés.',
+          'Les données restent sur l’iPhone : ni compte, ni publicité, ni pistage, et l’éditeur n’exploite aucun serveur. La fonction Amis, optionnelle, partage les séjours par iCloud avec les personnes choisies. Stays est un achat unique, sans abonnement, en français et en anglais.',
+        ],
+      },
+    ],
+    kitTitle: 'Ressources visuelles',
     kitText: 'L’icône de l’app en haute définition, le visuel d’en-tête et cinq captures en français et en anglais.',
     kitButton: 'Télécharger le press kit',
     kitFormat: 'ZIP',
@@ -55,25 +83,55 @@ const copy = {
     videosTitle: 'Vidéos de démo',
     videoLabel: 'Vidéo de démo',
     videoDownload: 'Télécharger la vidéo',
+    contactTitle: 'Contact et codes promo',
+    contactLabel: 'Contact presse :',
+    promo: 'Des codes promotionnels App Store sont disponibles sur demande pour les rédactions.',
   },
   en: {
     title: 'Press',
     description:
-      'Press page for Stays, the iPhone hotel stay tracker: overview, key facts, downloadable press kit and press contact.',
-    pitch: [
-      'Stays is a native iOS app (SwiftUI and SwiftData) for tracking your hotel stays.',
-      'Local-first: your stays are saved on your iPhone, with no account to create and no subscription.',
-      'Optional sharing with friends through iCloud, without prices or notes. One-time purchase.',
-    ],
+      'Press page for Stays, the iPhone hotel stay tracker: key facts, quotable text, downloadable press kit and press contact.',
     factsTitle: 'Key facts',
     facts: {
-      platform: ['Platform', 'Native iOS (iPhone, iOS 18.6 or later)'],
-      model: ['Pricing', 'One-time purchase'],
-      privacy: ['Privacy', 'Local-first, zero tracking'],
+      platform: ['Platform', 'iPhone, iOS 18.6 or later. Native app (SwiftUI, SwiftData).'],
+      model: ['Pricing', 'One-time purchase, with no subscription and no ads.'],
+      privacy: [
+        'Privacy',
+        'Data stays on the iPhone, with no account and no tracking. Only Friends sharing, which is optional, goes through iCloud (CloudKit). The publisher operates no server.',
+      ],
+      sharing: [
+        'Sharing',
+        'Friends feature, optional: stays are shared without prices, photos or notes. Requires iOS 26.',
+      ],
+      languages: ['Languages', 'English, French.'],
       developer: 'Developer',
-      contact: 'Press contact',
+      store: 'App Store',
+      storeLink: 'Stays on the App Store',
     },
-    kitTitle: 'Press kit',
+    quotesTitle: 'Quotable text',
+    quotes: [
+      {
+        label: 'In one sentence',
+        paragraphs: [
+          'Stays is an iPhone app that keeps your hotel stays in one place: dates, address, booking reference, loyalty program, nights and countries visited.',
+        ],
+      },
+      {
+        label: 'Short description',
+        paragraphs: [
+          'Stays is a native iPhone app for tracking hotel stays. You add each stay yourself, wherever it was booked: the app doesn’t read your email or your booking accounts. Your data stays on your iPhone, with no account to create. A Passport brings together your nights, countries and cities; Friends, which is optional, shares your stays through iCloud, without prices, photos or notes. Stays is a one-time purchase, with no subscription and no ads.',
+        ],
+      },
+      {
+        label: 'Overview',
+        paragraphs: [
+          'A booking goes through a website, an email, sometimes a chain’s app. Stays keeps the essentials of each stay on your iPhone: dates, address, booking reference, platform, amount paid, the hotel’s loyalty program and a map. On arrival day, everything is in one place.',
+          'Each stay you add leaves a stamp in the Passport: nights, countries, cities, records and statistics by year. Stays are added by hand, wherever they were booked.',
+          'Your data stays on your iPhone: no account, no ads, no tracking, and the publisher operates no server. Friends, which is optional, shares your stays through iCloud with the people you choose. Stays is a one-time purchase with no subscription, in English and French.',
+        ],
+      },
+    ],
+    kitTitle: 'Visual assets',
     kitText: 'The high-resolution app icon, the header artwork and five screenshots in English and French.',
     kitButton: 'Download the press kit',
     kitFormat: 'ZIP',
@@ -91,6 +149,9 @@ const copy = {
     videosTitle: 'Demo videos',
     videoLabel: 'Demo video',
     videoDownload: 'Download the video',
+    contactTitle: 'Contact and promo codes',
+    contactLabel: 'Press contact:',
+    promo: 'App Store promo codes are available on request for editorial teams.',
   },
 }[lang];
 
@@ -132,19 +193,18 @@ const metadata = {
     <div class="space-y-20">
       <header class="measure mx-auto">
         <h1 class="text-display text-ink">{copy.title}</h1>
-        <p class="mt-5 text-lead text-ink-soft">
-          {copy.pitch.map((line) => <span class="mt-2 block text-pretty first:mt-0">{line}</span>)}
-        </p>
       </header>
 
       <section aria-labelledby="faits" class="measure mx-auto">
-        <h2 id="faits" class="text-title text-ink text-balance">{copy.factsTitle}</h2>
+        <h2 id="faits" class="text-heading text-ink text-balance">{copy.factsTitle}</h2>
         <dl class="mt-5 divide-y divide-rule border-y border-rule">
           {
             [
               copy.facts.platform,
               copy.facts.model,
               copy.facts.privacy,
+              copy.facts.sharing,
+              copy.facts.languages,
               [copy.facts.developer, stays.developerName],
             ].map(([term, value]) => (
               <div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4">
@@ -154,17 +214,37 @@ const metadata = {
             ))
           }
           <div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4">
-            <dt class="shrink-0 font-semibold text-ink sm:w-36">{copy.facts.contact}</dt>
-            <dd class="min-w-0 break-words">
-              <a href={`mailto:${stays.pressEmail}`} class="text-link">{stays.pressEmail}</a>
+            <dt class="shrink-0 font-semibold text-ink sm:w-36">{copy.facts.store}</dt>
+            <dd class="min-w-0">
+              <a href={stays.appStoreUrl} target="_blank" rel="noopener noreferrer" class="text-link">
+                {copy.facts.storeLink}
+              </a>
             </dd>
           </div>
         </dl>
       </section>
 
+      <section aria-labelledby="textes" class="measure mx-auto">
+        <h2 id="textes" class="text-heading text-ink text-balance">{copy.quotesTitle}</h2>
+        <div class="mt-5 divide-y divide-rule border-y border-rule">
+          {
+            copy.quotes.map((quote) => (
+              <div class="py-5">
+                <h3 class="font-semibold text-ink">{quote.label}</h3>
+                <div class="mt-2 space-y-3 text-pretty">
+                  {quote.paragraphs.map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
       <section aria-labelledby="kit">
         <div class="measure mx-auto">
-          <h2 id="kit" class="text-title text-ink text-balance">{copy.kitTitle}</h2>
+          <h2 id="kit" class="text-heading text-ink text-balance">{copy.kitTitle}</h2>
           <p class="mt-5 text-pretty">{copy.kitText}</p>
           <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
             <Button variant="primary" href={kitHref} download>{copy.kitButton}</Button>
@@ -205,7 +285,7 @@ const metadata = {
       {
         videos.length > 0 && (
           <section aria-labelledby="videos">
-            <h2 id="videos" class="measure mx-auto text-title text-ink text-balance">
+            <h2 id="videos" class="measure mx-auto text-heading text-ink text-balance">
               {copy.videosTitle}
             </h2>
             <ul class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-8">
@@ -228,6 +308,15 @@ const metadata = {
           </section>
         )
       }
+
+      <section aria-labelledby="contact" class="measure mx-auto">
+        <h2 id="contact" class="text-heading text-ink text-balance">{copy.contactTitle}</h2>
+        <p class="mt-5 text-pretty">
+          {copy.contactLabel}
+          <a href={`mailto:${stays.pressEmail}`} class="text-link break-words">{stays.pressEmail}</a>
+        </p>
+        <p class="mt-3 text-pretty">{copy.promo}</p>
+      </section>
     </div>
   </div>
 </Layout>

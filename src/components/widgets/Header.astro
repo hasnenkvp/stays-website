@@ -17,51 +17,55 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (href: string) => currentPath === href.replace(/\/?$/, '/');
 ---
 
-<!-- En-tête collant, effet verre (fond plein si « Réduire la transparence » est activé). -->
-<header class="glass sticky top-0 z-40 w-full border-b border-rule/70 pt-[env(safe-area-inset-top)]">
-  <div class="page-shell flex min-h-14 items-center justify-between gap-3">
-    <a
-      class="-ml-1 flex min-h-11 items-center rounded-lg px-1 transition-opacity duration-150 hover:opacity-80"
-      href={localizePath('/', lang)}
-      aria-label={t.homeLabel}
+<!-- En-tête collant : une pilule de verre (fond plein si « Réduire la transparence » est activé). -->
+<header class="pointer-events-none sticky top-0 z-40 w-full pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-3">
+  <div class="page-shell flex justify-center">
+    <div
+      class="glass pointer-events-auto flex min-h-14 w-full items-center justify-between gap-3 rounded-full pr-1.5 pl-3 shadow-float md:w-auto md:gap-8"
     >
-      <Logo />
-    </a>
-
-    <div class="-mr-1 flex items-center gap-1 sm:gap-3">
-      <nav aria-label={t.mainNav}>
-        <ul class="flex items-center gap-1 sm:gap-3">
-          {
-            links.map(({ text, href }) => (
-              <li class="hidden sm:block">
-                <a
-                  href={href}
-                  aria-current={isCurrent(href) ? 'page' : undefined}
-                  class:list={[
-                    'inline-flex min-h-11 items-center rounded-md px-2 text-small font-medium transition-colors duration-150',
-                    isCurrent(href) ? 'text-ink' : 'text-ink-soft hover:text-ink',
-                  ]}
-                >
-                  {text}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      <LanguageSwitcher />
       <a
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group inline-flex min-h-11 items-center rounded-full px-1"
+        class="flex min-h-11 items-center rounded-full pr-1 transition-opacity duration-150 hover:opacity-80"
+        href={localizePath('/', lang)}
+        aria-label={t.homeLabel}
       >
-        <span
-          class="inline-flex h-8 items-center rounded-full bg-accent px-3.5 text-small font-medium text-on-accent transition-colors duration-150 group-hover:bg-accent-strong"
-        >
-          {t.download}
-        </span>
+        <Logo />
       </a>
+
+      <div class="flex items-center gap-1 sm:gap-3">
+        <nav aria-label={t.mainNav}>
+          <ul class="flex items-center gap-1 sm:gap-3">
+            {
+              links.map(({ text, href }) => (
+                <li class="hidden sm:block">
+                  <a
+                    href={href}
+                    aria-current={isCurrent(href) ? 'page' : undefined}
+                    class:list={[
+                      'inline-flex min-h-11 items-center rounded-md px-2 text-small font-medium transition-colors duration-150',
+                      isCurrent(href) ? 'text-ink' : 'text-ink-soft hover:text-ink',
+                    ]}
+                  >
+                    {text}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <LanguageSwitcher />
+        <a
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex min-h-11 items-center rounded-full"
+        >
+          <span
+            class="inline-flex h-11 items-center rounded-full bg-accent px-4.5 text-small font-semibold text-on-accent transition-colors duration-150 group-hover:bg-accent-strong"
+          >
+            {t.download}
+          </span>
+        </a>
+      </div>
     </div>
   </div>
 </header>
