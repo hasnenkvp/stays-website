@@ -1,7 +1,7 @@
 ---
 // Mockup d'iPhone de l'app, en version claire et sombre (<source media="(prefers-color-scheme: dark)">, sans JavaScript).
-// Chaque image porte déjà son cadre de téléphone et son ombre, sur fond transparent, au même format 1320 × 2868
-// dans les deux modes : le site n'ajoute ni coins, ni filet, ni ombre, et rien ne bouge au changement de mode.
+// Chaque image porte déjà son cadre de téléphone, de face, sur fond transparent, au même format 1470 × 3000
+// dans les deux modes. L'ombre vient du CSS (.phone-shadow) ; rien ne bouge au changement de mode.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -25,16 +25,16 @@ const {
   priority = false,
 } = Astro.props;
 
-// Largeurs générées : de 260 px (1x) jusqu'à la capture d'origine (1 320 px),
+// Largeurs générées : de 260 px (1x) jusqu'au mockup d'origine (1 470 px),
 // pour rester nettes sur les écrans @2x et @3x.
-const options = { widths: [260, 320, 360, 520, 640, 720, 780, 960, 1080, 1320], format: 'webp' as const, quality: 85 };
+const options = { widths: [260, 320, 360, 520, 640, 720, 780, 960, 1080, 1470], format: 'webp' as const, quality: 85 };
 const [lightImage, darkImage] = await Promise.all([
   getImage({ src: light, ...options }),
   getImage({ src: dark, ...options }),
 ]);
 ---
 
-<picture class:list={['block', className]}>
+<picture class:list={['phone-shadow block', className]}>
   <source
     media="(prefers-color-scheme: dark)"
     type="image/webp"

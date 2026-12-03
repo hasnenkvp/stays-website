@@ -58,7 +58,7 @@ const metadata = {
 </Layout>
 
 <style>
-  /* Tout l'écran sous l'en-tête (56 px et son filet). Planchers et plafond pour que l'accroche-porte reste
+  /* Tout l'écran sous l'en-tête (80 px). Planchers et plafond pour que l'accroche-porte reste
      entier et assez grand : 25rem de haut sur un écran bas (paysage : la page défile un peu), au moins 34 % de
      la largeur sur un écran très large, au plus 240 % sur un écran très étroit et haut. */
   .door {
@@ -66,7 +66,7 @@ const metadata = {
     overflow: hidden;
     container-type: size;
     width: 100%;
-    height: max(25rem, 34vw, min(100svh - 3.5rem - 1px - env(safe-area-inset-top), 240vw));
+    height: max(25rem, 34vw, min(100svh - 5rem - env(safe-area-inset-top), 240vw));
     background-color: #2a2421;
   }
 
@@ -100,7 +100,7 @@ const metadata = {
     container-type: inline-size;
   }
 
-  /* Encres et bleu fixes : le carton est clair dans les deux modes, les jetons du mode sombre n'y ont pas
+  /* Encres et vert fixes : le carton est clair dans les deux modes, les jetons du mode sombre n'y ont pas
      leur place. Chaque taille suit le carton, entre un minimum lisible et un maximum. */
   .door-content {
     display: flex;
@@ -109,7 +109,7 @@ const metadata = {
     align-items: center;
     justify-content: center;
     padding-inline: 5cqi;
-    color: #2b2b30;
+    color: #0b0d0c;
     text-align: center;
   }
 
@@ -148,7 +148,7 @@ const metadata = {
     text-wrap: balance;
   }
 
-  /* Bouton bleu système, cible tactile d'au moins 44 px. */
+  /* Bouton vert clé, cible tactile d'au moins 44 px. */
   .door-button {
     display: inline-flex;
     min-height: max(44px, min(16cqi, 3.5rem));
@@ -157,7 +157,7 @@ const metadata = {
     margin-top: min(9cqi, 2rem);
     padding-inline: clamp(0.625rem, 7cqi, 1.75rem);
     border-radius: 999px;
-    background-color: #0066cc;
+    background-color: #093a22;
     color: #ffffff;
     font-size: clamp(0.75rem, 7.4cqi, 1.1875rem);
     font-weight: 500;
@@ -166,11 +166,11 @@ const metadata = {
   }
 
   .door-button:hover {
-    background-color: #0052a3;
+    background-color: #145233;
   }
 
   .door-button:focus-visible {
-    outline: 2px solid #0066cc;
+    outline: 2px solid #093a22;
     outline-offset: 3px;
     border-radius: 999px;
   }
@@ -181,7 +181,7 @@ const metadata = {
     }
 
     .door-button {
-      background-color: #004c99;
+      background-color: #042415;
       color: #ffffff;
     }
   }

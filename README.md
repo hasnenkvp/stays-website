@@ -26,8 +26,14 @@ de fond se fait d'abord dans l'app, puis est reportée dans les deux langues, da
 (`lastUpdated` dans l'en-tête des fichiers).
 
 Captures : `src/assets/images/app/fr/` et `src/assets/images/app/en/`, une version claire (`-light`) et une sombre
-(`-dark`) de chaque écran : mockups d'iPhone (cadre et ombre compris, fond transparent), recadrés sur le téléphone
-au format 1320 × 2868, l'ombre fondue jusqu'au bord de l'image. Images de partage : `public/og-image.png` (FR) et `public/og-image-en.png` (EN).
+(`-dark`) de chaque écran, plus la page de tampons (`06-tampons.png`, une seule version) : iPhone de face avec son
+cadre, fond transparent, 1470 × 3000, sans ombre (elle vient du CSS, `.phone-shadow`). Les versions claires sont les
+mockups de `~/Developer/stays-appstore-assets/mockups/`. Les versions sombres et les tampons reprennent le même cadre
+autour des captures 1320 × 2868 (sombres : `~/Developer/STAYA-iOS/docs/app-store/captures-site/` ; tampons :
+`stays-appstore-assets/captures-6.9/`), écran posé à 75 × 66 px. L'origine de chaque image est inscrite dans le PNG.
+
+Images de partage : `public/og-image.png` (FR) et `public/og-image-en.png` (EN), 1200 × 630, composées des mockups
+Séjours (clair) et fiche (sombre).
 
 Press kit : `public/press/stays-press-kit.zip` (icône 3072 px, visuel d'en-tête, 5 captures FR et 5 EN, copiés de
 `~/Developer/stays-appstore-assets/`) ; les aperçus de la page sont dans `src/assets/images/press/`. À régénérer

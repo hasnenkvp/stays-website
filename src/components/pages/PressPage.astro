@@ -196,7 +196,7 @@ const metadata = {
       </header>
 
       <section aria-labelledby="faits" class="measure mx-auto">
-        <h2 id="faits" class="text-title text-ink text-balance">{copy.factsTitle}</h2>
+        <h2 id="faits" class="text-heading text-ink text-balance">{copy.factsTitle}</h2>
         <dl class="mt-5 divide-y divide-rule border-y border-rule">
           {
             [
@@ -225,7 +225,7 @@ const metadata = {
       </section>
 
       <section aria-labelledby="textes" class="measure mx-auto">
-        <h2 id="textes" class="text-title text-ink text-balance">{copy.quotesTitle}</h2>
+        <h2 id="textes" class="text-heading text-ink text-balance">{copy.quotesTitle}</h2>
         <div class="mt-5 divide-y divide-rule border-y border-rule">
           {
             copy.quotes.map((quote) => (
@@ -244,7 +244,7 @@ const metadata = {
 
       <section aria-labelledby="kit">
         <div class="measure mx-auto">
-          <h2 id="kit" class="text-title text-ink text-balance">{copy.kitTitle}</h2>
+          <h2 id="kit" class="text-heading text-ink text-balance">{copy.kitTitle}</h2>
           <p class="mt-5 text-pretty">{copy.kitText}</p>
           <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
             <Button variant="primary" href={kitHref} download>{copy.kitButton}</Button>
@@ -285,7 +285,7 @@ const metadata = {
       {
         videos.length > 0 && (
           <section aria-labelledby="videos">
-            <h2 id="videos" class="measure mx-auto text-title text-ink text-balance">
+            <h2 id="videos" class="measure mx-auto text-heading text-ink text-balance">
               {copy.videosTitle}
             </h2>
             <ul class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-8">
@@ -310,7 +310,7 @@ const metadata = {
       }
 
       <section aria-labelledby="contact" class="measure mx-auto">
-        <h2 id="contact" class="text-title text-ink text-balance">{copy.contactTitle}</h2>
+        <h2 id="contact" class="text-heading text-ink text-balance">{copy.contactTitle}</h2>
         <p class="mt-5 text-pretty">
           {copy.contactLabel}
           <a href={`mailto:${stays.pressEmail}`} class="text-link break-words">{stays.pressEmail}</a>

@@ -103,7 +103,7 @@ const mailtoLink = `mailto:${stays.supportEmail}?subject=${encodeURIComponent(co
 
       <!-- Contact principal -->
       <section aria-labelledby="ecrire">
-        <h2 id="ecrire" class="text-title text-ink text-balance">{copy.writeTitle}</h2>
+        <h2 id="ecrire" class="text-heading text-ink text-balance">{copy.writeTitle}</h2>
         <p class="mt-5 break-words text-lead">
           <a href={`mailto:${stays.supportEmail}`} class="text-link inline-flex min-h-11 items-center">
             {stays.supportEmail}
@@ -117,7 +117,7 @@ const mailtoLink = `mailto:${stays.supportEmail}?subject=${encodeURIComponent(co
 
       <!-- Demandes particulières -->
       <section aria-labelledby="autres-demandes">
-        <h2 id="autres-demandes" class="text-title text-ink text-balance">{copy.requestsTitle}</h2>
+        <h2 id="autres-demandes" class="text-heading text-ink text-balance">{copy.requestsTitle}</h2>
         <dl class="mt-5 divide-y divide-rule border-y border-rule">
           <div class="py-5">
             <dt class="font-semibold text-ink">{copy.personalTitle}</dt>
@@ -144,7 +144,7 @@ const mailtoLink = `mailto:${stays.supportEmail}?subject=${encodeURIComponent(co
 
       <!-- Informations utiles -->
       <section aria-labelledby="aider">
-        <h2 id="aider" class="text-title text-ink text-balance">{copy.helpTitle}</h2>
+        <h2 id="aider" class="text-heading text-ink text-balance">{copy.helpTitle}</h2>
         <p class="mt-5">{copy.helpIntro}</p>
         <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-ink-soft">
           {copy.helpItems.map((item) => <li>{item}</li>)}
@@ -153,7 +153,7 @@ const mailtoLink = `mailto:${stays.supportEmail}?subject=${encodeURIComponent(co
       </section>
 
       <section aria-labelledby="faq">
-        <h2 id="faq" class="text-title text-ink text-balance">{copy.faqTitle}</h2>
+        <h2 id="faq" class="text-heading text-ink text-balance">{copy.faqTitle}</h2>
         <Faq items={supportFaq[lang]} class="mt-5" />
       </section>
     </div>
