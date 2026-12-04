@@ -1,15 +1,15 @@
 ---
 title: 'Privacy Policy'
 description: 'Privacy policy for Stays, the iPhone app, and the staysapp.fr website: data stored on your iPhone, Apple Maps, the Friends feature, “Erase All My Data” and your GDPR rights.'
-lastUpdated: '2026-11-30'
+lastUpdated: '2026-12-04'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-<!-- Sections 1 to 7: English text of the policy built into the app, version 1.0 (36), word for word
+<!-- Sections 1 to 8: English text of the policy built into the app, version 1.2 (text of December 4, 2026), word for word
      (STAYA/Localizable.xcstrings, sync inactive). Any change is made in the app first,
      then here and in src/pages/privacy.md. -->
 
-This policy applies to the Stays iPhone app and to the staysapp.fr website. Sections 1 to 7 repeat the text shown in the app; sections 8 and 9 cover the website and your options for recourse.
+This policy applies to the Stays iPhone app and to the staysapp.fr website. Sections 1 to 8 repeat the text shown in the app; sections 9 and 10 cover the website and your options for recourse.
 
 ## 1. Publisher and privacy principle
 
@@ -74,7 +74,7 @@ Once your code is created and with your consent, CloudKit can send you a neutral
 
 ### Control and deletion
 
-Removing a friend cuts access both ways and deletes the copy of their stays; what has already been seen can't be taken back. “Erase All My Data” (Settings) deletes your public profile, your code, your stays zone and your share, leaves received shares and checks the result by reading it back, then erases the data on this iPhone (see section 6).
+Removing a friend cuts access both ways and deletes the copy of their stays; what has already been seen can't be taken back. “Erase All My Data” (Settings) deletes your public profile, your code, your stays zone and your share, leaves received shares and checks the result by reading it back, then erases the data on this iPhone (see section 7).
 
 ### Blocking and reporting
 
@@ -91,26 +91,42 @@ All notifications require your prior consent in iOS and can be turned off in you
 - Stay reminders: scheduled on your device (default reminders and custom reminders chosen in Settings › Reminders, which can be turned off for each stay). Nothing is sent off the device.
 - Friends: see section 4.
 
-## 6. Rights and portability (GDPR)
+## 6. Widgets, Siri and Shortcuts
+
+Home Screen and Lock Screen widgets:
+
+- They display your stays from a copy that Stays saves on your iPhone, in a folder shared only by the app and its widgets (App Group). Neither Stays nor its widgets send it to a server.
+- This copy holds, for up to ten current or upcoming stays, an internal identifier, the hotel name, city, country, dates and time zone, plus the year's totals (stays, nights, hotels, cities, countries). It holds no price, booking reference, room, note, photo or friend's data.
+- “Erase All My Data” (Settings) also erases this copy.
+
+Siri and Shortcuts:
+
+- “Next Stay”, “View Year Stats”, “Open Stay” and “Add a Stay”: Stays reads and adds your stays on your iPhone. A new hotel is created with its name only, without an Apple Maps search. A stay added this way is like any other (for Friends, see section 4).
+- “Copy Reference” and “Copy Address”: the text is written to this iPhone's clipboard only, without Universal Clipboard, and expires automatically after 120 seconds. Anything you've pasted elsewhere stays there.
+- Your booking reference and the hotel address are never spoken by Siri, nor sent to a third-party server by the shortcuts.
+- Every shortcut requires an unlocked iPhone.
+- Siri and Shortcuts are Apple services: your voice requests and the spoken answers (hotel, location, dates, statistics) may be processed by Apple, according to your settings and Apple's privacy policy.
+
+## 7. Rights and portability (GDPR)
 
 In accordance with European data protection regulations:
 
 - Portability: you can export your stays as a CSV file at any time from Settings.
 - Erasure: the “Erase All My Data” button (Settings, “Data erasure” section) erases the stays, photos, notes and settings on this iPhone, stops Friends sharing (public profile, code, shared stays, received shares) and deletes your Friends data and old Friends data in iCloud. The data on this iPhone is only erased once the deletion in iCloud has been verified; without a connection, you can erase this iPhone alone and try again later for iCloud. Exports you've already saved aren't affected.
 
-## 7. Contact
+## 8. Contact
 
 For any question about the protection of your personal data:
 
 - Dedicated email: [privacy@staysapp.fr](mailto:privacy@staysapp.fr)
 - General support: [support@staysapp.fr](mailto:support@staysapp.fr)
 
-## 8. The staysapp.fr website
+## 9. The staysapp.fr website
 
 - Hosting: the website is hosted on GitHub Pages (GitHub, Inc.). On each visit, the host receives the technical data needed to deliver the pages: IP address, date and time, browser.
 - No cookies, no analytics tools, no tracking scripts.
 - The website stores nothing in your browser (no cookies, no `localStorage`).
 
-## 9. Complaints
+## 10. Complaints
 
 If, after contacting us, you believe your rights are not being respected, you can file a complaint with the CNIL, the French data protection authority: [www.cnil.fr](https://www.cnil.fr/).

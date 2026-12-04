@@ -1,15 +1,15 @@
 ---
 title: 'Politique de confidentialité'
 description: "Politique de confidentialité de Stays, app iPhone, et du site staysapp.fr : données enregistrées sur l'iPhone, Apple Plans, fonction Amis, « Effacer toutes mes données » et droits RGPD."
-lastUpdated: '2026-11-30'
+lastUpdated: '2026-12-04'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-<!-- Sections 1 à 7 : texte de la politique intégrée à l'app, version 1.0 (36), mot pour mot
+<!-- Sections 1 à 8 : texte de la politique intégrée à l'app, version 1.2 (texte du 4 décembre 2026), mot pour mot
      (STAYA/Features/Settings/PrivacyPolicyView.swift et PrivacyWording.swift, synchronisation inactive).
      Toute modification se fait d'abord dans l'app, puis ici et dans src/pages/en/privacy.md. -->
 
-Cette politique s'applique à l'application iPhone Stays et au site staysapp.fr. Les sections 1 à 7 reprennent le texte affiché dans l'application ; les sections 8 et 9 concernent le site et vos recours.
+Cette politique s'applique à l'application iPhone Stays et au site staysapp.fr. Les sections 1 à 8 reprennent le texte affiché dans l'application ; les sections 9 et 10 concernent le site et vos recours.
 
 ## 1. Éditeur et principe de confidentialité
 
@@ -74,7 +74,7 @@ Une fois votre code créé et avec votre accord, CloudKit peut vous envoyer une 
 
 ### Contrôle et suppression
 
-Le retrait d'un ami coupe l'accès dans les deux sens et efface la copie de ses séjours ; ce qui a déjà été vu ne peut pas être repris. « Effacer toutes mes données » (Réglages) supprime votre profil public, votre code, votre zone de séjours et votre partage, quitte les partages reçus et vérifie le résultat par relecture, puis efface les données de cet iPhone (voir section 6).
+Le retrait d'un ami coupe l'accès dans les deux sens et efface la copie de ses séjours ; ce qui a déjà été vu ne peut pas être repris. « Effacer toutes mes données » (Réglages) supprime votre profil public, votre code, votre zone de séjours et votre partage, quitte les partages reçus et vérifie le résultat par relecture, puis efface les données de cet iPhone (voir section 7).
 
 ### Blocage et signalement
 
@@ -91,26 +91,42 @@ Toutes les notifications demandent votre accord préalable dans iOS et se désac
 - Rappels de séjour : programmés sur votre appareil (rappels par défaut et rappels personnalisés choisis dans Réglages › Rappels, désactivables séjour par séjour). Rien n'est envoyé hors de l'appareil.
 - Amis : voir la section 4.
 
-## 6. Droits et portabilité (RGPD)
+## 6. Widgets, Siri et Raccourcis
+
+Widgets de l'écran d'accueil et de l'écran verrouillé :
+
+- Ils affichent vos séjours à partir d'une copie que Stays enregistre sur votre iPhone, dans un dossier partagé seulement entre l'app et ses widgets (App Group). Ni Stays ni ses widgets ne l'envoient à un serveur.
+- Cette copie contient, pour dix séjours en cours ou à venir au plus, un identifiant interne, le nom de l'hôtel, la ville, le pays, les dates et le fuseau horaire, ainsi que les totaux de l'année (séjours, nuits, hôtels, villes, pays). Elle ne contient ni prix, ni référence, ni chambre, ni note, ni photo, ni donnée d'un ami.
+- « Effacer toutes mes données » (Réglages) efface aussi cette copie.
+
+Siri et Raccourcis :
+
+- « Prochain séjour », « Voir les stats de l'année », « Ouvrir le séjour » et « Ajouter un séjour » : Stays lit et ajoute vos séjours sur votre iPhone. Un nouvel hôtel est créé avec son seul nom, sans recherche dans Apple Plans. Un séjour ajouté ainsi est un séjour comme les autres (Amis : voir la section 4).
+- « Copier la référence » et « Copier l'adresse » : le texte est écrit dans le presse-papiers de cet iPhone seulement, sans Presse-papiers universel, et expire automatiquement après 120 secondes. Ce que vous avez collé ailleurs y reste.
+- La référence de réservation et l'adresse de l'hôtel ne sont jamais prononcées par Siri, ni transmises par les raccourcis à un serveur tiers.
+- Chaque raccourci demande un iPhone déverrouillé.
+- Siri et Raccourcis sont des services d'Apple : vos demandes vocales et les réponses énoncées (hôtel, lieu, dates, statistiques) peuvent être traitées par Apple, selon vos réglages et sa politique de confidentialité.
+
+## 7. Droits et portabilité (RGPD)
 
 Conformément à la réglementation européenne sur la protection des données :
 
 - Portabilité : vous pouvez exporter vos séjours au format CSV à tout moment depuis les Réglages.
 - Effacement : le bouton « Effacer toutes mes données » (Réglages, section « Effacement des données ») efface les séjours, photos, notes et réglages de cet iPhone, arrête le partage Amis (profil public, code, séjours partagés, partages reçus) et supprime vos données Amis et vos anciennes données Friends dans iCloud. Les données de l'iPhone ne sont effacées qu'une fois la suppression dans iCloud vérifiée ; sans connexion, vous pouvez effacer cet iPhone seul, puis relancer plus tard pour iCloud. Les exports déjà enregistrés ne sont pas concernés.
 
-## 7. Contact
+## 8. Contact
 
 Pour toute question relative à la protection de vos données personnelles :
 
 - E-mail dédié : [privacy@staysapp.fr](mailto:privacy@staysapp.fr)
 - Assistance générale : [support@staysapp.fr](mailto:support@staysapp.fr)
 
-## 8. Site staysapp.fr
+## 9. Site staysapp.fr
 
 - Hébergement : le site est hébergé par GitHub Pages (GitHub, Inc.). À chaque visite, l'hébergeur reçoit les données techniques nécessaires à l'envoi des pages : adresse IP, date et heure, navigateur.
 - Aucun cookie, aucun outil de mesure d'audience, aucun script de pistage.
 - Le site n'enregistre rien dans votre navigateur (ni cookie, ni `localStorage`).
 
-## 9. Réclamation
+## 10. Réclamation
 
 Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (Commission nationale de l'informatique et des libertés) : [www.cnil.fr](https://www.cnil.fr/).
