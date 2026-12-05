@@ -59,7 +59,7 @@ export const ui = {
     copyAddress: 'Copier l’adresse',
     copied: 'Adresse copiée',
     copiedStatus: 'Adresse e-mail copiée dans le presse-papiers.',
-    ogImageAlt: 'Stays, suivi de séjours hôteliers pour iPhone : l’onglet Séjours et la fiche d’un séjour',
+    ogImageAlt: 'Stays, suivi de séjours hôteliers pour iPhone : l’onglet Séjours et la fiche d’un séjour',
   },
   en: {
     skipLink: 'Skip to main content',

@@ -16,11 +16,12 @@ export interface Props {
 const { lang } = Astro.props;
 const responseTime = stays.supportResponseTime[lang];
 
+// Textes FR : espace insécable (U+00A0) devant « : » et à l’intérieur des guillemets, espace fine insécable (U+202F) devant ; ? !
 const copy = {
   fr: {
     title: 'Assistance',
-    description: `Assistance Stays : une question, un problème, un signalement ? Écrivez à ${stays.supportEmail}, réponse sous ${responseTime}.`,
-    lead: `Une question, un problème, un signalement ? Écrivez-nous : réponse sous ${responseTime}.`,
+    description: `Assistance Stays : une question, un problème, un signalement ? Écrivez à ${stays.supportEmail}, réponse sous ${responseTime}.`,
+    lead: `Une question, un problème, un signalement ? Écrivez-nous : réponse sous ${responseTime}.`,
     writeTitle: 'Écrire à l’assistance',
     writeButton: 'Écrire un e-mail',
     mailSubject: 'Stays — Assistance',
@@ -28,21 +29,21 @@ const copy = {
       'Modèle d’iPhone : \nVersion d’iOS : \nVersion de Stays : \n\nVotre question ou les étapes pour reproduire le problème : \n',
     requestsTitle: 'Selon votre demande',
     personalTitle: 'Données personnelles',
-    personalText: 'Pour exercer vos droits ou pour toute question sur vos données : ',
+    personalText: 'Pour exercer vos droits ou pour toute question sur vos données : ',
     eraseTitle: 'Effacer vos données',
     eraseText:
-      'Dans les Réglages de l’app, section « Effacement des données », touchez « Effacer toutes mes données ». Les séjours, photos, notes et réglages de l’iPhone sont effacés, et vos données Amis sont supprimées d’iCloud. Les exports déjà enregistrés ne sont pas concernés. Cette action est irréversible.',
+      'Dans les Réglages de l’app, section « Effacement des données », touchez « Effacer toutes mes données ». Les séjours, photos, notes et réglages de l’iPhone sont effacés, et vos données Amis sont supprimées d’iCloud. Les exports déjà enregistrés ne sont pas concernés. Cette action est irréversible.',
     reportTitle: 'Signaler une personne',
-    reportText: `Dans l’onglet Amis, ouvrez « Gérer les amis », puis « Signaler… ». L’app prépare un e-mail vers ${stays.supportEmail}, que vous envoyez vous-même. Chaque signalement est examiné sous ${responseTime}.`,
+    reportText: `Dans l’onglet Amis, ouvrez « Gérer les amis », puis « Signaler… ». L’app prépare un e-mail vers ${stays.supportEmail}, que vous envoyez vous-même. Chaque signalement est examiné sous ${responseTime}.`,
     privacyTitle: 'Confidentialité',
-    privacyText: 'Ce que Stays conserve, partage et ne collecte pas : ',
+    privacyText: 'Ce que Stays conserve, partage et ne collecte pas : ',
     privacyLink: 'politique de confidentialité',
     helpTitle: 'Pour nous aider à vous répondre',
-    helpIntro: 'Indiquez si possible dans votre message :',
+    helpIntro: 'Indiquez si possible dans votre message :',
     helpItems: [
-      'le modèle de votre iPhone ;',
-      'la version d’iOS (Réglages > Général > Informations) ;',
-      'la version de Stays ;',
+      'le modèle de votre iPhone ;',
+      'la version d’iOS (Réglages > Général > Informations) ;',
+      'la version de Stays ;',
       'votre question, ou les étapes pour reproduire le problème.',
     ],
     helpNote:

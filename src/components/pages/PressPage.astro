@@ -20,11 +20,12 @@ export interface Props {
 
 const { lang } = Astro.props;
 
+// Textes FR : espace insécable (U+00A0) devant « : » et à l’intérieur des guillemets, espace fine insécable (U+202F) devant ; ? !
 const copy = {
   fr: {
     title: 'Presse',
     description:
-      'Espace presse de Stays, l’app iPhone de suivi de séjours à l’hôtel : fiche technique, textes à citer, press kit à télécharger et contact.',
+      'Espace presse de Stays, l’app iPhone de suivi de séjours à l’hôtel : fiche technique, textes à citer, press kit à télécharger et contact.',
     factsTitle: 'Fiche technique',
     facts: {
       platform: ['Plateforme', 'iPhone, iOS 18.6 ou plus récent. App native (SwiftUI, SwiftData).'],
@@ -35,7 +36,7 @@ const copy = {
       ],
       sharing: [
         'Partage',
-        'Fonction Amis, optionnelle : séjours partagés sans les prix, les photos ni les notes. Demande iOS 26.',
+        'Fonction Amis, optionnelle : séjours partagés sans les prix, les photos ni les notes. Demande iOS 26.',
       ],
       languages: ['Langues', 'Français, anglais.'],
       developer: 'Développeur',
@@ -47,21 +48,21 @@ const copy = {
       {
         label: 'En une phrase',
         paragraphs: [
-          'Stays est une app iPhone qui réunit au même endroit les séjours à l’hôtel : dates, adresse, référence, programme de fidélité, nuits et pays visités.',
+          'Stays est une app iPhone qui réunit au même endroit les séjours à l’hôtel : dates, adresse, référence, programme de fidélité, nuits et pays visités.',
         ],
       },
       {
         label: 'Brève',
         paragraphs: [
-          'Stays est une app iPhone native pour suivre ses séjours à l’hôtel. On ajoute chaque séjour soi-même, d’où qu’il ait été réservé : l’app ne lit ni les mails ni les comptes de réservation. Les données restent sur l’iPhone, sans compte à créer. Un Passeport réunit les nuits, les pays et les villes ; la fonction Amis, optionnelle, partage les séjours par iCloud, sans les prix, les photos ni les notes. Stays est un achat unique, sans abonnement ni publicité.',
+          'Stays est une app iPhone native pour suivre ses séjours à l’hôtel. On ajoute chaque séjour soi-même, d’où qu’il ait été réservé : l’app ne lit ni les mails ni les comptes de réservation. Les données restent sur l’iPhone, sans compte à créer. Un Passeport réunit les nuits, les pays et les villes ; la fonction Amis, optionnelle, partage les séjours par iCloud, sans les prix, les photos ni les notes. Stays est un achat unique, sans abonnement ni publicité.',
         ],
       },
       {
         label: 'Présentation',
         paragraphs: [
-          'Une réservation passe par un site, un mail, parfois l’app d’une chaîne. Stays réunit l’essentiel de chaque séjour sur l’iPhone : dates, adresse, référence de réservation, plateforme, montant réglé, programme de fidélité de l’hôtel et plan. Le jour de l’arrivée, tout se retrouve au même endroit.',
-          'Chaque séjour ajouté laisse un tampon dans le Passeport : nuits, pays, villes, records et statistiques par année. Les séjours sont ajoutés à la main, d’où qu’ils aient été réservés.',
-          'Les données restent sur l’iPhone : ni compte, ni publicité, ni pistage, et l’éditeur n’exploite aucun serveur. La fonction Amis, optionnelle, partage les séjours par iCloud avec les personnes choisies. Stays est un achat unique, sans abonnement, en français et en anglais.',
+          'Une réservation passe par un site, un mail, parfois l’app d’une chaîne. Stays réunit l’essentiel de chaque séjour sur l’iPhone : dates, adresse, référence de réservation, plateforme, montant réglé, programme de fidélité de l’hôtel et plan. Le jour de l’arrivée, tout se retrouve au même endroit.',
+          'Chaque séjour ajouté laisse un tampon dans le Passeport : nuits, pays, villes, records et statistiques par année. Les séjours sont ajoutés à la main, d’où qu’ils aient été réservés.',
+          'Les données restent sur l’iPhone : ni compte, ni publicité, ni pistage, et l’éditeur n’exploite aucun serveur. La fonction Amis, optionnelle, partage les séjours par iCloud avec les personnes choisies. Stays est un achat unique, sans abonnement, en français et en anglais.',
         ],
       },
     ],
@@ -70,7 +71,7 @@ const copy = {
     kitButton: 'Télécharger le press kit',
     kitFormat: 'ZIP',
     kitUnit: 'Mo',
-    headerAlt: 'Visuel d’en-tête de Stays : trois cartes de chambre, dont une verte marquée d’un lit, sur fond vert.',
+    headerAlt: 'Visuel d’en-tête de Stays : trois cartes de chambre, dont une verte marquée d’un lit, sur fond vert.',
     iconAlt: 'Icône de l’app Stays',
     shotAlts: [
       'Capture de l’onglet Séjours',
@@ -84,7 +85,7 @@ const copy = {
     videoLabel: 'Vidéo de démo',
     videoDownload: 'Télécharger la vidéo',
     contactTitle: 'Contact et codes promo',
-    contactLabel: 'Contact presse :',
+    contactLabel: 'Contact presse :',
     promo: 'Des codes promotionnels App Store sont disponibles sur demande pour les rédactions.',
   },
   en: {

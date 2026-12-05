@@ -39,16 +39,17 @@ const amis = shot('05-amis');
 const tampons = shotFiles[`/src/assets/images/app/${lang}/06-tampons.png`]?.default;
 if (!tampons) throw new Error(`Capture manquante : src/assets/images/app/${lang}/06-tampons.png`);
 
+// Textes FR : espace insécable (U+00A0) devant « : » et à l’intérieur des guillemets, espace fine insécable (U+202F) devant ; ? !
 const copy = {
   fr: {
     title: 'Stays — Suivi de séjours (iOS)',
     description:
-      'Stays garde vos séjours d’hôtel sur votre iPhone : dates, adresse, référence, programme de fidélité, nuits et pays visités. Sans compte, sans publicité, consultable hors ligne.',
+      'Stays garde vos séjours d’hôtel sur votre iPhone : dates, adresse, référence, programme de fidélité, nuits et pays visités. Sans compte, sans publicité, consultable hors ligne.',
     requirements: 'iOS 18.6 ou version ultérieure',
     heroTitle: ['Chaque hôtel,', 'chaque nuit.'],
     heroLead: 'Vos séjours d’hôtel sur votre iPhone, même sans connexion.',
     heroAlt:
-      'Stays sur iPhone : l’onglet Séjours, avec le Four Seasons Hotel George V, Paris en prochain séjour dans 7 jours, puis les séjours de décembre 2026.',
+      'Stays sur iPhone : l’onglet Séjours, avec le Four Seasons Hotel George V, Paris en prochain séjour dans 7 jours, puis les séjours de décembre 2026.',
     cardsLabel: 'Exemples de ce que Stays garde sous la main',
     cards: [
       { title: 'Arrivée lundi dès 15:00', text: 'Four Seasons George V, Paris' },
@@ -70,23 +71,23 @@ const copy = {
     addText:
       'Stays le trouve dans Plans et complète la ville, le pays, la marque et le programme de fidélité quand il les reconnaît. Un hôtel indépendant s’ajoute aussi, au besoin à la main.',
     addFields: ['Ville', 'Pays', 'Marque', 'Programme de fidélité'],
-    csv: 'Un historique dans un tableur ? Importez-le depuis un fichier CSV.',
+    csv: 'Un historique dans un tableur ? Importez-le depuis un fichier CSV.',
     remindTitle: 'Trois rappels, si vous les voulez.',
     reminders: ['Fin de l’annulation gratuite', 'Jour de l’arrivée', 'Jour du départ'],
     remindNote: 'Ils ne partent qu’avec votre accord.',
     dayTitle: 'À la réception, tout est déjà là.',
-    dayLead: 'Aucun mail à retrouver : la fiche du séjour s’ouvre sur l’iPhone, même hors ligne.',
+    dayLead: 'Aucun mail à retrouver : la fiche du séjour s’ouvre sur l’iPhone, même hors ligne.',
     ficheTitle: 'La référence, d’un toucher.',
     ficheText:
-      'Arrivée et départ, adresse, plan, référence de réservation, montant réglé. « Fiche Plans » ouvre l’hôtel dans Apple Plans pour appeler ou lancer l’itinéraire.',
+      'Arrivée et départ, adresse, plan, référence de réservation, montant réglé. « Fiche Plans » ouvre l’hôtel dans Apple Plans pour appeler ou lancer l’itinéraire.',
     ficheAlt:
-      'La fiche d’un séjour sur iPhone : départ, adresse 31 Avenue George V, 75008 Paris, référence FS2603917 avec le bouton Copier, montant réglé et bouton Fiche Plans.',
-    friendsTitle: 'Fini le « c’est quoi, déjà, le nom de l’hôtel ? »',
+      'La fiche d’un séjour sur iPhone : départ, adresse 31 Avenue George V, 75008 Paris, référence FS2603917 avec le bouton Copier, montant réglé et bouton Fiche Plans.',
+    friendsTitle: 'Fini le « c’est quoi, déjà, le nom de l’hôtel ? »',
     friendsText:
-      'Échangez un code à 6 chiffres. Une fois la demande acceptée, chacun voit les séjours de l’autre : hôtel, ville, dates. Prix, photos, notes et références restent privés.',
+      'Échangez un code à 6 chiffres. Une fois la demande acceptée, chacun voit les séjours de l’autre : hôtel, ville, dates. Prix, photos, notes et références restent privés.',
     friendsNote: 'Facultatif. Demande iOS 26 et iCloud. Retrait, blocage et signalement à tout moment.',
     friendsAlt:
-      'L’onglet Amis sur iPhone : les séjours de Camille, en cours au Mystique de Santorin, à venir au Ritz-Carlton de Kyoto et au Park Hyatt Milano.',
+      'L’onglet Amis sur iPhone : les séjours de Camille, en cours au Mystique de Santorin, à venir au Ritz-Carlton de Kyoto et au Park Hyatt Milano.',
     localTitle: '100 % local, même hors ligne.',
     localFacts: ['Aucun compte', 'Aucun serveur', 'Aucune publicité'],
     localText:
@@ -97,9 +98,9 @@ const copy = {
     passportText:
       'Vos chiffres sur une couverture illustrée, avec la carte de vos séjours et des pages de tampons. À partager en image, ou à garder pour vous.',
     passportAlt:
-      'Couverture du Passeport dans Stays : carte du monde, drapeaux des pays visités, 34 nuits, 9 pays, 10 villes et 10 hôtels.',
+      'Couverture du Passeport dans Stays : carte du monde, drapeaux des pays visités, 34 nuits, 9 pays, 10 villes et 10 hôtels.',
     stampsAlt:
-      'Page de tampons du Passeport : France, Islande, Portugal, Thaïlande, Pays-Bas et Viêt Nam, avec leurs dates.',
+      'Page de tampons du Passeport : France, Islande, Portugal, Thaïlande, Pays-Bas et Viêt Nam, avec leurs dates.',
     figures: [
       { value: '34', label: 'nuits' },
       { value: '9', label: 'pays' },
@@ -107,17 +108,17 @@ const copy = {
       { value: '10', label: 'hôtels' },
     ],
     figuresNote: 'Chiffres des séjours d’exemple.',
-    statsTitle: 'Combien de nuits cette année ?',
+    statsTitle: 'Combien de nuits cette année ?',
     statsText:
       'L’onglet Stats additionne vos nuits, pays, villes et hôtels, année par année, et montre vos nuits mois par mois.',
     statsAlt:
-      'L’onglet Stats sur iPhone : 34 nuits, 9 pays, 10 villes, 10 hôtels sur 2 années, les drapeaux des pays visités et un graphique des nuits par mois.',
+      'L’onglet Stats sur iPhone : 34 nuits, 9 pays, 10 villes, 10 hôtels sur 2 années, les drapeaux des pays visités et un graphique des nuits par mois.',
     faqTitle: 'Questions fréquentes',
     faqLead: 'Un tableur garde des lignes. Stays vous rend vos séjours le jour où vous en avez besoin.',
     faqLeadBefore: 'D’autres réponses sur la ',
     faqLeadLink: 'page d’assistance',
     endTitle: 'Bon séjour.',
-    endText: 'Un achat unique sur l’App Store, sans abonnement ni publicité.',
+    endText: 'Sans abonnement ni publicité.',
   },
   en: {
     title: 'Stays — Hotel Stay Tracker for iOS',
@@ -196,7 +197,7 @@ const copy = {
     faqLeadBefore: 'More answers on the ',
     faqLeadLink: 'support page',
     endTitle: 'Have a good stay.',
-    endText: 'A one-time purchase on the App Store, with no subscription and no ads.',
+    endText: 'No subscription, no ads.',
   },
 }[lang];
 
@@ -413,7 +414,7 @@ const friendsSizes = '(min-width: 24rem) 320px, calc(100vw - 5.5rem)';
 
             <article class="tile flex flex-col p-7 sm:p-10 lg:col-span-5" aria-labelledby="tuile-local">
               <h3 id="tuile-local" class="text-heading text-ink text-balance">{copy.localTitle}</h3>
-              <ul class="my-10 flex flex-col gap-1 text-fact text-ink lg:my-auto">
+              <ul class="my-10 flex flex-col gap-1 text-fact text-ink lg:mt-auto lg:mb-8">
                 {copy.localFacts.map((fact) => <li>{fact}</li>)}
               </ul>
               <p class="text-ink-soft text-pretty">

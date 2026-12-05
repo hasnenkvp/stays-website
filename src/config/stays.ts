@@ -30,37 +30,38 @@ export const stays = {
   supportResponseTime: { fr: '5 jours ouvrés', en: '5 business days' } satisfies Record<Lang, string>,
 };
 
+// Réponses FR : espace insécable (U+00A0) devant « : » et à l’intérieur des guillemets, espace fine insécable (U+202F) devant ; ? !
 // Questions fréquentes de /support/. Chaque réponse doit rester conforme à la politique de confidentialité
 // (src/pages/privacy.md et src/pages/en/privacy.md).
 export const supportFaq: Record<Lang, FaqItem[]> = {
   fr: [
     {
-      q: 'Stays lit-elle mes mails ou mes comptes de réservation ?',
-      a: 'Non. Vous ajoutez chaque séjour vous-même : cherchez l’hôtel, choisissez les dates, complétez ce qui vous est utile. Stays n’accède ni à vos mails, ni à vos comptes de réservation.',
+      q: 'Stays lit-elle mes mails ou mes comptes de réservation ?',
+      a: 'Non. Vous ajoutez chaque séjour vous-même : cherchez l’hôtel, choisissez les dates, complétez ce qui vous est utile. Stays n’accède ni à vos mails, ni à vos comptes de réservation.',
     },
     {
-      q: 'Stays est-elle une application de réservation ?',
+      q: 'Stays est-elle une application de réservation ?',
       a: 'Non. Stays ne propose aucune réservation. Elle sert à suivre et retrouver vos séjours, où que vous les ayez réservés.',
     },
     {
-      q: 'Où sont stockées mes données et mes photos ?',
+      q: 'Où sont stockées mes données et mes photos ?',
       a: 'Sur votre iPhone, et dans sa sauvegarde iCloud si vous l’avez activée. Elles ne sont pas synchronisées entre vos appareils. Stays n’exploite aucun serveur et n’a pas accès à vos séjours. Seule la fonction Amis, si vous l’utilisez, passe par votre iCloud.',
     },
     {
-      q: 'Que voit un ami avec qui je partage mes séjours ?',
-      a: 'Une fois sa demande acceptée, il voit vos séjours non annulés : hôtel, ville, pays, emplacement, marque, dates, et heures si vous les avez précisées. Jamais vos prix, photos, notes ni références de réservation. Amis demande iOS 26 et iCloud.',
+      q: 'Que voit un ami avec qui je partage mes séjours ?',
+      a: 'Une fois sa demande acceptée, il voit vos séjours non annulés : hôtel, ville, pays, emplacement, marque, dates, et heures si vous les avez précisées. Jamais vos prix, photos, notes ni références de réservation. Amis demande iOS 26 et iCloud.',
     },
     {
-      q: 'Comment effacer mes données ?',
-      a: 'Dans les Réglages de l’app, section « Effacement des données », touchez « Effacer toutes mes données ». Les séjours, photos, notes et réglages de l’iPhone sont effacés, et vos données Amis sont supprimées d’iCloud. Les exports déjà enregistrés ne sont pas concernés.',
+      q: 'Comment effacer mes données ?',
+      a: 'Dans les Réglages de l’app, section « Effacement des données », touchez « Effacer toutes mes données ». Les séjours, photos, notes et réglages de l’iPhone sont effacés, et vos données Amis sont supprimées d’iCloud. Les exports déjà enregistrés ne sont pas concernés.',
     },
     {
-      q: 'Combien coûte Stays ?',
+      q: 'Combien coûte Stays ?',
       a: 'Stays est un achat unique sur l’App Store, sans abonnement ni publicité. Le prix de votre pays est indiqué sur sa fiche App Store.',
     },
     {
-      q: 'Puis-je exporter mes séjours ?',
-      a: 'Oui, à tout moment, au format CSV depuis les Réglages de l’app. Le fichier contient vos séjours et peut être réimporté ; les photos et les notes n’y figurent pas.',
+      q: 'Puis-je exporter mes séjours ?',
+      a: 'Oui, à tout moment, au format CSV depuis les Réglages de l’app. Le fichier contient vos séjours et peut être réimporté ; les photos et les notes n’y figurent pas.',
     },
   ],
   en: [
@@ -99,27 +100,27 @@ export const supportFaq: Record<Lang, FaqItem[]> = {
 export const homeFaq: Record<Lang, FaqItem[]> = {
   fr: [
     {
-      q: 'Sur quels appareils fonctionne Stays ?',
+      q: 'Sur quels appareils fonctionne Stays ?',
       a: 'Sur iPhone, avec iOS 18.6 ou une version plus récente. L’app est en français et en anglais. La fonction Amis demande iOS 26 et iCloud.',
     },
     {
-      q: 'Combien coûte Stays ?',
+      q: 'Combien coûte Stays ?',
       a: 'Stays est un achat unique sur l’App Store, sans abonnement ni publicité. Le prix de votre pays est indiqué sur sa fiche App Store.',
     },
     {
-      q: 'Stays fonctionne-t-elle sans connexion ?',
-      a: 'Oui pour vos séjours : ils sont enregistrés sur l’iPhone et s’ouvrent hors ligne. La recherche d’hôtels, les cartes et la fonction Amis demandent une connexion.',
+      q: 'Stays fonctionne-t-elle sans connexion ?',
+      a: 'Oui pour vos séjours : ils sont enregistrés sur l’iPhone et s’ouvrent hors ligne. La recherche d’hôtels, les cartes et la fonction Amis demandent une connexion.',
     },
     {
-      q: 'Où sont stockées mes données ?',
+      q: 'Où sont stockées mes données ?',
       a: 'Sur votre iPhone, et dans sa sauvegarde iCloud si vous l’avez activée. Stays n’exploite aucun serveur et ne revend aucune donnée. Seule la fonction Amis, si vous l’utilisez, passe par votre iCloud.',
     },
     {
-      q: 'Stays fonctionne-t-elle avec tous les hôtels ?',
-      a: 'Oui. Cherchez l’hôtel dans Plans : Stays complète la ville, le pays, la marque et le programme de fidélité quand il les reconnaît. Un hôtel indépendant s’ajoute aussi, au besoin à la main.',
+      q: 'Stays fonctionne-t-elle avec tous les hôtels ?',
+      a: 'Oui. Cherchez l’hôtel dans Plans : Stays complète la ville, le pays, la marque et le programme de fidélité quand il les reconnaît. Un hôtel indépendant s’ajoute aussi, au besoin à la main.',
     },
     {
-      q: 'Stays lit-elle mes mails ou mes comptes de réservation ?',
+      q: 'Stays lit-elle mes mails ou mes comptes de réservation ?',
       a: 'Non. Vous ajoutez chaque séjour vous-même, ou importez un historique depuis un fichier CSV. Stays n’accède ni à vos mails, ni à vos comptes de réservation.',
     },
   ],

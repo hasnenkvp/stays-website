@@ -280,8 +280,14 @@ body {
   box-shadow: var(--shadow-float);
 }
 
+/* Sur téléphone, un chapitre s'enchaîne au suivant sans un écran de vide entre les deux. */
 .chapter {
-  padding-block: 6rem;
+  padding-block: 4rem;
+}
+@media (width >= 48rem) {
+  .chapter {
+    padding-block: 6rem;
+  }
 }
 .chapter-head {
   max-width: 40rem;
@@ -377,7 +383,8 @@ body {
   }
 }
 
-/* Les cartes n'apparaissent que sur grand écran, là où elles tiennent à côté du téléphone. */
+/* Les cartes n'apparaissent que sur grand écran, là où elles tiennent à côté du téléphone.
+   Chacune est accrochée au bord du téléphone (--gap) et sa largeur s'arrête à l'espace libre : elle ne le recouvre jamais. */
 .float-card {
   display: none;
 }
@@ -387,7 +394,10 @@ body {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    max-width: 19rem;
+    --gap: 1.5rem;
+    --side: calc(50% - var(--phone) / 2 - var(--gap));
+    width: max-content;
+    max-width: min(19rem, var(--side));
     border-radius: 1.25rem;
     background-color: var(--color-card);
     padding: 1rem 1.25rem 1rem 1rem;
@@ -396,27 +406,36 @@ body {
     line-height: 1.35;
     box-shadow: var(--shadow-float);
   }
+  .float-card > span:last-child {
+    text-wrap: pretty;
+  }
+  .float-card-1,
+  .float-card-3 {
+    right: calc(50% + var(--phone) / 2 + var(--gap));
+  }
+  .float-card-2,
+  .float-card-4 {
+    left: calc(50% + var(--phone) / 2 + var(--gap));
+  }
   .float-card-1 {
     top: 10%;
-    left: 3%;
     rotate: -2.5deg;
     --from-x: 3rem;
   }
   .float-card-2 {
     top: 5%;
-    right: 4%;
     rotate: 2deg;
     --from-x: -3rem;
   }
   .float-card-3 {
+    --gap: 3rem;
     top: 31%;
-    left: 9%;
     rotate: 1.5deg;
     --from-x: 3rem;
   }
   .float-card-4 {
+    --gap: 2.5rem;
     top: 27%;
-    right: 1%;
     rotate: -1.5deg;
     --from-x: -3rem;
   }
@@ -460,7 +479,7 @@ body {
 
 /* Chapitre de nuit : toujours vert profond, en mode clair comme en sombre. */
 .night {
-  margin-top: 5rem;
+  margin-top: 3rem;
   background: radial-gradient(70% 45% at 75% 24%, #12563a 0%, #08301e 48%, var(--color-night) 100%);
   color: #ffffff;
   --world-soft: #bdd3c7;
@@ -470,6 +489,7 @@ body {
 }
 @media (width >= 48rem) {
   .night {
+    margin-top: 5rem;
     padding-block: 6rem 9rem;
   }
 }
@@ -552,7 +572,10 @@ body {
 /* Chapitre en cours : celui qui traverse le milieu de l'écran. Sans prise en charge, la barre reste neutre. */
 @supports (animation-timeline: view()) and (timeline-scope: --a) {
   .story {
-    timeline-scope: --chapter-1, --chapter-2, --chapter-3;
+    timeline-scope: --chapters, --chapter-1, --chapter-2, --chapter-3;
+  }
+  .chapters {
+    view-timeline-name: --chapters;
   }
   .chapter-1 {
     view-timeline-name: --chapter-1;
@@ -580,6 +603,21 @@ body {
   .story .chapter-link-3 {
     animation-timeline: --chapter-3;
   }
+  /* La barre n'apparaît qu'une fois le premier chapitre monté à l'écran : jamais sur le premier écran, même sur une
+     grande tablette en portrait où le hero ne remplit pas toute la hauteur. */
+  .chapter-bar nav {
+    animation: chapter-bar-in linear both;
+  }
+  .story .chapter-bar nav {
+    animation-timeline: --chapters;
+    animation-range: entry 35% entry 55%;
+  }
+}
+@keyframes chapter-bar-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 @keyframes chapter-on {
   from,
@@ -591,7 +629,8 @@ body {
 
 /* La barre des chapitres suit le défilement : ce n'est pas un mouvement, sa durée ne doit pas être écrasée. */
 @media (prefers-reduced-motion: reduce) {
-  .story .chapter-link {
+  .story .chapter-link,
+  .story .chapter-bar nav {
     animation-duration: auto !important;
   }
 }
