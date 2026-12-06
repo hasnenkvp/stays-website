@@ -114,13 +114,13 @@ spacing:
   section-wide: '144px'
 components:
   button-download:
-    backgroundColor: '{colors.accent}'
+    backgroundColor: 'linear-gradient(#136a41, #0b4e2f)'
     textColor: '{colors.on-accent}'
     typography: '{typography.small}'
     rounded: '{rounded.pill}'
     height: '44px'
   button-primary:
-    backgroundColor: '{colors.ink}'
+    backgroundColor: 'linear-gradient(#2b2f2c, #0b0d0c)'
     textColor: '{colors.canvas}'
     rounded: '{rounded.pill}'
     height: '44px'
@@ -168,7 +168,14 @@ Colonne de 1 080 px au plus, marges de 20 px (32 px dès 640 px). Chapitres : 96
 
 ## Elevation & Depth
 
-Une seule ombre flottante (`--shadow-float`) : un filet et des couches légères empilées. Elle porte la pilule d'en-tête, les cartes du hero, et les lignes de rappel. Les tuiles restent à plat. Les mockups reçoivent une seule ombre, la même partout (`.phone-shadow`, en `box-shadow` : pas de filtre `drop-shadow` sur les grandes images).
+**La lumière vient du haut.** Chaque surface reçoit un reflet de 1 px sur son bord supérieur (`inset 0 1px 0`), et ses ombres ne tombent que vers le bas : pour chaque couche, flou ≤ décalage vertical + |étalement|, rien ne dépasse au-dessus.
+
+- **Flottant (`--shadow-float`) :** filet, reflet, ombre de contact, puis deux couches ambiantes. Pilule d'en-tête, cartes du hero, lignes de rappel.
+- **Tuile (`--shadow-tile` + `--tile-edge`) :** plus basse que les cartes : contact court et ombre ambiante douce. Le reflet suit la couleur de la tuile (blanc à 75 % sur les tuiles claires, 10 à 14 % sur le vert et la terracotta, 5 à 7 % en sombre). Le sommaire de la politique de confidentialité est une tuile.
+- **Bouton principal (`cta`, `cta-accent`, `cta-ink`) :** dégradé vertical dans la couleur du bouton, plus clair en haut (texte ≥ 6,6:1 sur chaque arrêt), reflet en haut, biseau de 1 px en bas, contact et halo vers le bas. Pressé : il descend de 1 px et l'ombre passe à l'intérieur, en haut (`inset 0 2px 4px`). Transitions de 120 à 150 ms, supprimées sous `prefers-reduced-motion` ; dégradé retiré en couleurs forcées. Le badge App Store reste l'illustration d'Apple, sans effet ajouté.
+- **Contraste accru :** toutes ces ombres deviennent un filet net.
+
+Les mockups reçoivent une seule ombre, la même partout (`.phone-shadow`, en `box-shadow` : pas de filtre `drop-shadow` sur les grandes images).
 
 ## Components
 
