@@ -78,10 +78,26 @@
 
   /* Ombre de l'icône de l'app et du lien d'évitement : un filet et une ombre portée très légère. */
   --shadow-shot: 0 0 0 1px rgb(24 24 32 / 0.07), 0 2px 4px rgb(24 24 32 / 0.04), 0 28px 56px -32px rgb(24 24 32 / 0.24);
-  /* Éléments flottants (pilule d'en-tête, cartes, détails) : un filet et des ombres légères empilées. */
+  /* Lumière : elle vient toujours du haut. Chaque surface a un reflet de 1 px sur son bord supérieur, et ses ombres
+     ne tombent que vers le bas (pour chaque couche, flou ≤ décalage + |étalement| : rien ne dépasse au-dessus). */
+  /* Éléments flottants (pilule d'en-tête, cartes du hero, rappels) : filet, reflet, contact, puis ombre ambiante. */
   --shadow-float:
-    0 0 0 1px rgb(10 20 14 / 0.06), 0 1px 1px 0.5px rgb(10 20 14 / 0.04), 0 6px 6px -3px rgb(10 20 14 / 0.05),
-    0 12px 12px -6px rgb(10 20 14 / 0.05), 0 24px 32px -12px rgb(10 20 14 / 0.14);
+    0 0 0 1px rgb(10 20 14 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 1px rgb(10 20 14 / 0.05),
+    0 6px 8px -4px rgb(10 20 14 / 0.06), 0 16px 24px -10px rgb(10 20 14 / 0.1), 0 28px 40px -16px rgb(10 20 14 / 0.12);
+  /* Tuiles : posées sur la page, plus basses que les cartes. Le reflet (--tile-edge) suit la couleur de la tuile. */
+  --shadow-tile:
+    0 1px 1px rgb(10 20 14 / 0.04), 0 2px 3px -1px rgb(10 20 14 / 0.04), 0 16px 28px -16px rgb(10 20 14 / 0.1);
+  --tile-edge: rgb(255 255 255 / 0.75);
+
+  /* Boutons principaux : dégradé vertical dans la couleur du bouton, plus clair en haut. Texte ≥ 6,6:1 sur chaque arrêt. */
+  --color-cta-accent-top: #136a41;
+  --color-cta-accent-bottom: #0b4e2f;
+  --color-cta-accent-hover-top: #0f6039;
+  --color-cta-accent-hover-bottom: #083d24;
+  --color-cta-ink-top: #2b2f2c;
+  --color-cta-ink-bottom: #0b0d0c;
+  --color-cta-ink-hover-top: #3a3e3b;
+  --color-cta-ink-hover-bottom: #1a1d1b;
 }
 
 /* Mode sombre (contrastes sur #0e100f : ink 17:1, ink-soft 8:1, accent 10:1). */
@@ -100,7 +116,18 @@
     --color-rule: #2a2e2b;
     --shadow-shot: 0 0 0 1px rgb(255 255 255 / 0.1), 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 56px -32px rgb(0 0 0 / 0.7);
     --shadow-float:
-      0 0 0 1px rgb(255 255 255 / 0.09), 0 12px 24px -12px rgb(0 0 0 / 0.6), 0 28px 48px -24px rgb(0 0 0 / 0.7);
+      0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 1px rgb(0 0 0 / 0.4),
+      0 12px 24px -12px rgb(0 0 0 / 0.6), 0 28px 48px -24px rgb(0 0 0 / 0.7);
+    --shadow-tile: 0 1px 1px rgb(0 0 0 / 0.35), 0 2px 3px -1px rgb(0 0 0 / 0.25), 0 16px 28px -16px rgb(0 0 0 / 0.55);
+    --tile-edge: rgb(255 255 255 / 0.05);
+    --color-cta-accent-top: #a6dcbb;
+    --color-cta-accent-bottom: #84c8a0;
+    --color-cta-accent-hover-top: #c4eacf;
+    --color-cta-accent-hover-bottom: #a9dcbd;
+    --color-cta-ink-top: #ffffff;
+    --color-cta-ink-bottom: #e2e4de;
+    --color-cta-ink-hover-top: #ffffff;
+    --color-cta-ink-hover-bottom: #d3d6cf;
   }
 }
 
@@ -133,10 +160,68 @@
   }
 }
 
-/* Tuile : surface pleine aux coins de 20 px, sans filet. */
+/* Tuile : surface pleine aux coins de 20 px, sans filet ; reflet en haut, ombre courte et douce en bas. */
 @utility tile {
   background-color: var(--color-tile);
   border-radius: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 var(--tile-edge),
+    var(--shadow-tile);
+}
+
+/* Bouton principal : dégradé, reflet de 1 px en haut, biseau en bas, ombre de contact et halo vers le bas.
+   Pressé, il s'enfonce d'un pixel et l'ombre passe à l'intérieur, en haut. */
+@property --cta-top {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --cta-bottom {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@utility cta {
+  background-color: var(--cta-bottom);
+  background-image: linear-gradient(to bottom, var(--cta-top), var(--cta-bottom));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / var(--cta-shine)),
+    inset 0 -1px 0 rgb(0 0 0 / var(--cta-bevel)),
+    0 1px 1px rgb(var(--cta-cast) / 0.24),
+    0 4px 8px -4px rgb(var(--cta-cast) / 0.4),
+    0 10px 16px -8px rgb(var(--cta-cast) / 0.18);
+  transition:
+    --cta-top 150ms ease-out,
+    --cta-bottom 150ms ease-out,
+    translate 120ms ease-out,
+    box-shadow 120ms ease-out;
+  @media (forced-colors: active) {
+    background-image: none;
+  }
+}
+@utility cta-accent {
+  --cta-top: var(--color-cta-accent-top);
+  --cta-bottom: var(--color-cta-accent-bottom);
+  --cta-shine: 0.22;
+  --cta-bevel: 0.22;
+  --cta-cast: 8 61 36;
+  @media (prefers-color-scheme: dark) {
+    --cta-shine: 0.5;
+    --cta-bevel: 0.16;
+    --cta-cast: 0 0 0;
+  }
+}
+@utility cta-ink {
+  --cta-top: var(--color-cta-ink-top);
+  --cta-bottom: var(--color-cta-ink-bottom);
+  --cta-shine: 0.14;
+  --cta-bevel: 0.3;
+  --cta-cast: 10 13 12;
+  @media (prefers-color-scheme: dark) {
+    --cta-shine: 0.9;
+    --cta-bevel: 0.14;
+    --cta-cast: 0 0 0;
+  }
 }
 
 /* Texte secondaire sur une surface de couleur : teinté depuis la surface, jamais gris. */
@@ -240,12 +325,14 @@ body {
   color: #ffffff;
   --world-soft: #fae9e2;
   --color-accent: #c9f0d8;
+  --tile-edge: rgb(255 255 255 / 0.14);
 }
 .world-key {
   background-color: var(--color-key);
   color: #ffffff;
   --world-soft: #c2dccd;
   --color-accent: #b5e4c7;
+  --tile-edge: rgb(255 255 255 / 0.1);
 }
 .world-cream {
   background-color: #f2ebdd;
@@ -257,6 +344,7 @@ body {
     background-color: #2c2619;
     color: #f4ecdc;
     --world-soft: #cdbf9f;
+    --tile-edge: rgb(255 255 255 / 0.07);
   }
 }
 
@@ -549,7 +637,8 @@ body {
   white-space: nowrap;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.12),
-    0 16px 32px -12px rgb(0 0 0 / 0.45);
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 16px 28px -12px rgb(0 0 0 / 0.45);
 }
 .chapter-link {
   display: inline-flex;
@@ -635,6 +724,30 @@ body {
   }
 }
 
+/* Boutons principaux : survol et appui. Le bouton Télécharger est le <span> d'un lien : le lien porte l'état. */
+@media (hover: hover) {
+  .cta-accent:hover,
+  :hover > .cta-accent {
+    --cta-top: var(--color-cta-accent-hover-top);
+    --cta-bottom: var(--color-cta-accent-hover-bottom);
+  }
+  .cta-ink:hover,
+  :hover > .cta-ink {
+    --cta-top: var(--color-cta-ink-hover-top);
+    --cta-bottom: var(--color-cta-ink-hover-bottom);
+  }
+}
+.cta:active,
+:active > .cta {
+  translate: 0 1px;
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.24),
+    inset 0 -1px 0 rgb(0 0 0 / 0.06),
+    0 1px 1px rgb(var(--cta-cast) / 0.16),
+    0 2px 4px -2px rgb(var(--cta-cast) / 0.16),
+    0 4px 8px -4px rgb(var(--cta-cast) / 0);
+}
+
 /* Réduire les animations : aucune transition. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -657,6 +770,7 @@ body {
     --color-rule: #8b8c84;
     --shadow-shot: 0 0 0 1px rgb(24 24 32 / 0.45);
     --shadow-float: 0 0 0 1px rgb(24 24 32 / 0.45);
+    --shadow-tile: 0 0 0 1px rgb(24 24 32 / 0.45);
   }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
@@ -668,5 +782,6 @@ body {
     --color-rule: #707670;
     --shadow-shot: 0 0 0 1px rgb(255 255 255 / 0.45);
     --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.45);
+    --shadow-tile: 0 0 0 1px rgb(255 255 255 / 0.45);
   }
 }
