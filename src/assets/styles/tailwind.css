@@ -106,6 +106,12 @@
   --color-cta-ink-hover-bottom: #1a1d1b;
 }
 
+/* Pilule d'en-tête : même ombre que les éléments flottants ; en sombre, sans filet ni reflet clair.
+   Hors de @theme pour que la valeur suive --shadow-float et les remplacements ci-dessous. */
+:root {
+  --shadow-bar: var(--shadow-float);
+}
+
 /* Mode sombre (contrastes sur #0e100f : ink 17:1, ink-soft 8:1, accent 10:1). */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -126,6 +132,7 @@
       0 12px 24px -12px rgb(0 0 0 / 0.6), 0 28px 48px -24px rgb(0 0 0 / 0.7);
     --shadow-tile: 0 1px 1px rgb(0 0 0 / 0.35), 0 2px 3px -1px rgb(0 0 0 / 0.25), 0 16px 28px -16px rgb(0 0 0 / 0.55);
     --tile-edge: rgb(255 255 255 / 0.05);
+    --shadow-bar: 0 1px 1px rgb(0 0 0 / 0.4), 0 12px 24px -12px rgb(0 0 0 / 0.6), 0 28px 48px -24px rgb(0 0 0 / 0.7);
     --shadow-float-lift:
       0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 1px rgb(0 0 0 / 0.3),
       0 16px 28px -12px rgb(0 0 0 / 0.55), 0 34px 58px -24px rgb(0 0 0 / 0.65);
@@ -808,6 +815,7 @@ body {
     --color-rule: #8b8c84;
     --shadow-shot: 0 0 0 1px rgb(24 24 32 / 0.45);
     --shadow-float: 0 0 0 1px rgb(24 24 32 / 0.45);
+    --shadow-bar: 0 0 0 1px rgb(24 24 32 / 0.45);
     --shadow-tile: 0 0 0 1px rgb(24 24 32 / 0.45);
     --shadow-float-lift: 0 0 0 1px rgb(24 24 32 / 0.45);
     --shadow-tile-lift: 0 0 0 1px rgb(24 24 32 / 0.45);
@@ -822,6 +830,7 @@ body {
     --color-rule: #707670;
     --shadow-shot: 0 0 0 1px rgb(255 255 255 / 0.45);
     --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.45);
+    --shadow-bar: 0 0 0 1px rgb(255 255 255 / 0.45);
     --shadow-tile: 0 0 0 1px rgb(255 255 255 / 0.45);
     --shadow-float-lift: 0 0 0 1px rgb(255 255 255 / 0.45);
     --shadow-tile-lift: 0 0 0 1px rgb(255 255 255 / 0.45);
